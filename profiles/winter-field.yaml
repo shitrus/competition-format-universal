@@ -1,0 +1,17 @@
+cfu: "0.2"
+id: winter-field
+version: 0.1.0
+extends: ranked-field
+sports: [cross-country-skiing, ski-jumping, nordic-combined, freestyle-skiing, snowboarding]
+shape: "ranked-field: one race (or competition) event under a meeting; runs, jumps and rounds are segments with per-athlete results. Timed disciplines rank by time (lower), judged and jumping ones by points (higher), head-to-head formats (ski cross, parallel) by rank only (value_kind none)."
+segment_kinds:
+  run: {top_level: true, label: "Run {n}"}
+  round: {top_level: true, label: "Round {n}"}
+  split: {top_level: false, label: "Intermediate {n}"}
+result:
+  statuses: [finished, dnf, dns, dsq, dnq, lapped]
+detail_keys:
+  result:
+    fis_points: {type: float}
+    cup_points: {type: int}
+stats: []

@@ -1,0 +1,257 @@
+{
+ "cfu": "0.2",
+ "profile": "sumo",
+ "note": "Invented for this repository: a bout on the last day but one, with the tree of events above it and the division winner.",
+ "events": [
+  {
+   "sport": "sumo",
+   "competition": "demo-sumo",
+   "season": "2030",
+   "date": "2030-03-24",
+   "gender": "men",
+   "source": "demo",
+   "data_version": 1,
+   "raw_sha256": "323d601f2e3e08c15f482867d07929b5ce30efe7fbe655f72d199cbebc12b3ce",
+   "importer": "demo-importer@1.0.0",
+   "event_id": "EDEM0SM00T1",
+   "kind": "tournament",
+   "status": "final",
+   "level": 1,
+   "name": "March 2030 tournament"
+  },
+  {
+   "sport": "sumo",
+   "competition": "demo-sumo",
+   "season": "2030",
+   "date": "2030-03-24",
+   "gender": "men",
+   "source": "demo",
+   "data_version": 1,
+   "raw_sha256": "323d601f2e3e08c15f482867d07929b5ce30efe7fbe655f72d199cbebc12b3ce",
+   "importer": "demo-importer@1.0.0",
+   "event_id": "EDEM0SM00G1",
+   "kind": "group",
+   "status": "final",
+   "level": 1,
+   "parent_event_id": "EDEM0SM00T1",
+   "discipline": "makuuchi",
+   "name": "Makuuchi"
+  },
+  {
+   "sport": "sumo",
+   "competition": "demo-sumo",
+   "season": "2030",
+   "date": "2030-03-23",
+   "gender": "men",
+   "source": "demo",
+   "data_version": 1,
+   "raw_sha256": "323d601f2e3e08c15f482867d07929b5ce30efe7fbe655f72d199cbebc12b3ce",
+   "importer": "demo-importer@1.0.0",
+   "event_id": "EDEM0SM0D14",
+   "kind": "day",
+   "status": "final",
+   "level": 1,
+   "parent_event_id": "EDEM0SM00G1",
+   "name": "Day 14",
+   "round_number": 14
+  },
+  {
+   "sport": "sumo",
+   "competition": "demo-sumo",
+   "season": "2030",
+   "date": "2030-03-23",
+   "gender": "men",
+   "source": "demo",
+   "data_version": 1,
+   "raw_sha256": "323d601f2e3e08c15f482867d07929b5ce30efe7fbe655f72d199cbebc12b3ce",
+   "importer": "demo-importer@1.0.0",
+   "event_id": "EDEM0SM0B18",
+   "kind": "bout",
+   "status": "final",
+   "level": 1,
+   "parent_event_id": "EDEM0SM0D14",
+   "round_number": 18,
+   "source_id": "14-18"
+  }
+ ],
+ "participants": [
+  {
+   "sport": "sumo",
+   "competition": "demo-sumo",
+   "season": "2030",
+   "date": "2030-03-23",
+   "gender": "men",
+   "source": "demo",
+   "data_version": 1,
+   "raw_sha256": "323d601f2e3e08c15f482867d07929b5ce30efe7fbe655f72d199cbebc12b3ce",
+   "importer": "demo-importer@1.0.0",
+   "participant_id": "EDEM0SM0B18/p1",
+   "event_id": "EDEM0SM0B18",
+   "slot": 1,
+   "role": "competitor",
+   "side": "east",
+   "person_id": "PDEM0SM001",
+   "detail": {
+    "rank_label": "Sekiwake 2 East"
+   }
+  },
+  {
+   "sport": "sumo",
+   "competition": "demo-sumo",
+   "season": "2030",
+   "date": "2030-03-23",
+   "gender": "men",
+   "source": "demo",
+   "data_version": 1,
+   "raw_sha256": "323d601f2e3e08c15f482867d07929b5ce30efe7fbe655f72d199cbebc12b3ce",
+   "importer": "demo-importer@1.0.0",
+   "participant_id": "EDEM0SM0B18/p2",
+   "event_id": "EDEM0SM0B18",
+   "slot": 2,
+   "role": "competitor",
+   "side": "west",
+   "person_id": "PDEM0SM002",
+   "detail": {
+    "rank_label": "Maegashira 4 West"
+   }
+  },
+  {
+   "sport": "sumo",
+   "competition": "demo-sumo",
+   "season": "2030",
+   "date": "2030-03-24",
+   "gender": "men",
+   "source": "demo",
+   "data_version": 1,
+   "raw_sha256": "323d601f2e3e08c15f482867d07929b5ce30efe7fbe655f72d199cbebc12b3ce",
+   "importer": "demo-importer@1.0.0",
+   "participant_id": "EDEM0SM00G1/p1",
+   "event_id": "EDEM0SM00G1",
+   "slot": 1,
+   "role": "competitor",
+   "person_id": "PDEM0SM001"
+  }
+ ],
+ "results": [
+  {
+   "sport": "sumo",
+   "competition": "demo-sumo",
+   "season": "2030",
+   "date": "2030-03-23",
+   "gender": "men",
+   "source": "demo",
+   "data_version": 1,
+   "raw_sha256": "323d601f2e3e08c15f482867d07929b5ce30efe7fbe655f72d199cbebc12b3ce",
+   "importer": "demo-importer@1.0.0",
+   "event_id": "EDEM0SM0B18",
+   "participant_id": "EDEM0SM0B18/p1",
+   "slot": 1,
+   "status": "win",
+   "person_id": "PDEM0SM001",
+   "method": "uwatenage",
+   "value_kind": "none"
+  },
+  {
+   "sport": "sumo",
+   "competition": "demo-sumo",
+   "season": "2030",
+   "date": "2030-03-23",
+   "gender": "men",
+   "source": "demo",
+   "data_version": 1,
+   "raw_sha256": "323d601f2e3e08c15f482867d07929b5ce30efe7fbe655f72d199cbebc12b3ce",
+   "importer": "demo-importer@1.0.0",
+   "event_id": "EDEM0SM0B18",
+   "participant_id": "EDEM0SM0B18/p2",
+   "slot": 2,
+   "status": "loss",
+   "person_id": "PDEM0SM002",
+   "method": "uwatenage",
+   "value_kind": "none"
+  },
+  {
+   "sport": "sumo",
+   "competition": "demo-sumo",
+   "season": "2030",
+   "date": "2030-03-24",
+   "gender": "men",
+   "source": "demo",
+   "data_version": 1,
+   "raw_sha256": "323d601f2e3e08c15f482867d07929b5ce30efe7fbe655f72d199cbebc12b3ce",
+   "importer": "demo-importer@1.0.0",
+   "event_id": "EDEM0SM00G1",
+   "participant_id": "EDEM0SM00G1/p1",
+   "slot": 1,
+   "status": "finished",
+   "person_id": "PDEM0SM001",
+   "rank": 1,
+   "award": "winner"
+  }
+ ],
+ "stats": [
+  {
+   "sport": "sumo",
+   "competition": "demo-sumo",
+   "season": "2030",
+   "date": "2030-03-24",
+   "gender": "men",
+   "source": "demo",
+   "data_version": 1,
+   "raw_sha256": "323d601f2e3e08c15f482867d07929b5ce30efe7fbe655f72d199cbebc12b3ce",
+   "importer": "demo-importer@1.0.0",
+   "event_id": "EDEM0SM00G1",
+   "participant_id": "EDEM0SM00G1/p1",
+   "scope": "person",
+   "person_id": "PDEM0SM001",
+   "stat": "wins",
+   "value": 12
+  },
+  {
+   "sport": "sumo",
+   "competition": "demo-sumo",
+   "season": "2030",
+   "date": "2030-03-24",
+   "gender": "men",
+   "source": "demo",
+   "data_version": 1,
+   "raw_sha256": "323d601f2e3e08c15f482867d07929b5ce30efe7fbe655f72d199cbebc12b3ce",
+   "importer": "demo-importer@1.0.0",
+   "event_id": "EDEM0SM00G1",
+   "participant_id": "EDEM0SM00G1/p1",
+   "scope": "person",
+   "person_id": "PDEM0SM001",
+   "stat": "losses",
+   "value": 3
+  }
+ ],
+ "persons": [
+  {
+   "source": "cfu",
+   "data_version": 1,
+   "importer": "demo-importer@1.0.0",
+   "person_id": "PDEM0SM001",
+   "name": "Reiyama",
+   "name_local": "例山",
+   "aliases": [
+    {
+     "name": "Reiyama",
+     "kind": "ring-name",
+     "valid_from": "2028-01-01"
+    },
+    {
+     "name": "Mihonsato",
+     "kind": "ring-name",
+     "valid_to": "2027-12-31"
+    }
+   ]
+  },
+  {
+   "source": "cfu",
+   "data_version": 1,
+   "importer": "demo-importer@1.0.0",
+   "person_id": "PDEM0SM002",
+   "name": "Tameshiumi",
+   "name_local": "試海"
+  }
+ ]
+}

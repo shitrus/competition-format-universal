@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/shitrus/competition-format-universal/v0.2.0/schema/result.json",
+  "title": "CFU 0.2 result",
+  "description": "An outcome for one participant in a whole event (segment_id empty) or in one segment. Every row also carries the base columns.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "common.json#/$defs/base"
+    }
+  ],
+  "required": [
+    "event_id",
+    "participant_id",
+    "slot",
+    "status"
+  ],
+  "properties": {
+    "event_id": {
+      "$ref": "common.json#/$defs/event_id"
+    },
+    "segment_id": {
+      "$ref": "common.json#/$defs/segment_id"
+    },
+    "participant_id": {
+      "$ref": "common.json#/$defs/participant_id"
+    },
+    "judge_participant_id": {
+      "$ref": "common.json#/$defs/participant_id"
+    },
+    "slot": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "team_id": {
+      "$ref": "common.json#/$defs/team_id"
+    },
+    "person_id": {
+      "$ref": "common.json#/$defs/person_id"
+    },
+    "rank": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "rank_tied": {
+      "type": "boolean"
+    },
+    "status": {
+      "$ref": "common.json#/$defs/result_status"
+    },
+    "score": {
+      "type": "integer"
+    },
+    "value": {
+      "type": "number"
+    },
+    "value_kind": {
+      "$ref": "common.json#/$defs/value_kind"
+    },
+    "better": {
+      "$ref": "common.json#/$defs/better"
+    },
+    "display": {
+      "type": "string"
+    },
+    "behind": {
+      "type": "number"
+    },
+    "method": {
+      "type": "string"
+    },
+    "award": {
+      "type": "string"
+    },
+    "qualified": {
+      "type": "string"
+    },
+    "points_awarded": {
+      "type": "number"
+    },
+    "record_marks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "detail": {
+      "$ref": "common.json#/$defs/detail"
+    }
+  },
+  "unevaluatedProperties": false
+}

@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/shitrus/competition-format-universal/v0.2.0/schema/crosswalk.json",
+  "title": "CFU 0.2 crosswalk",
+  "description": "One source's id for an entity, linked to its shared id. Every row also carries the base columns.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "common.json#/$defs/base"
+    }
+  ],
+  "required": [
+    "entity",
+    "shared_id",
+    "source_id",
+    "method",
+    "confidence",
+    "status"
+  ],
+  "properties": {
+    "entity": {
+      "$ref": "common.json#/$defs/entity"
+    },
+    "shared_id": {
+      "$ref": "common.json#/$defs/shared_id"
+    },
+    "name": {
+      "type": "string"
+    },
+    "method": {
+      "$ref": "common.json#/$defs/xw_method"
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "status": {
+      "$ref": "common.json#/$defs/xw_status"
+    },
+    "first_seen": {
+      "type": "string",
+      "format": "date"
+    },
+    "last_seen": {
+      "type": "string",
+      "format": "date"
+    },
+    "decided_by": {
+      "type": "string"
+    },
+    "detail": {
+      "$ref": "common.json#/$defs/detail"
+    }
+  },
+  "unevaluatedProperties": false
+}

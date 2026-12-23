@@ -1,0 +1,21 @@
+cfu: "0.2"
+id: aquatics-judged
+version: 0.2.0
+extends: ranked-field
+sports: [diving, artistic-swimming, high-diving]
+shape: "ranked-field with judged scores: preliminaries, semifinals and finals are child events; each dive or routine is a segment with per-entrant results; results rank by total points (higher). Synchronised pairs and duets are pair teams with their members as participants."
+segment_kinds:
+  dive: {top_level: true, label: "Dive {n}", note: "one round of dives; results per entrant, plus one result per judge"}
+result:
+  value_kind: points
+  better: higher
+  statuses: [finished, dns, dnf, dsq, withdrawn]
+detail_keys:
+  result:
+    points_behind: {type: float}
+    dive_number: {type: string, description: "the dive's code, e.g. 407C"}
+    difficulty: {type: float, description: "degree of difficulty (DD)"}
+    total_after: {type: float, description: "the entrant's running total after this dive"}
+    panel: {type: string, description: "on a judge's mark: overall, execution, synchronization, artistic, elements"}
+    counted: {type: bool, description: "on a judge's mark: false when the rules drop it"}
+stats: []

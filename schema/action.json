@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/shitrus/competition-format-universal/v0.2.0/schema/action.json",
+  "title": "CFU 0.2 action",
+  "description": "One entry in an event's play log: play, ball, pitch, touch, shot, move, pit stop. Every row also carries the base columns.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "common.json#/$defs/base"
+    }
+  ],
+  "required": [
+    "event_id",
+    "seq",
+    "type"
+  ],
+  "properties": {
+    "event_id": {
+      "$ref": "common.json#/$defs/event_id"
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "parent_seq": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "segment_id": {
+      "$ref": "common.json#/$defs/segment_id"
+    },
+    "period": {
+      "type": "integer"
+    },
+    "clock_ms": {
+      "type": "integer"
+    },
+    "elapsed_ms": {
+      "type": "integer"
+    },
+    "wallclock": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "type": {
+      "type": "string"
+    },
+    "class": {
+      "$ref": "common.json#/$defs/action_class"
+    },
+    "subtype": {
+      "type": "string"
+    },
+    "slot": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "team_id": {
+      "$ref": "common.json#/$defs/team_id"
+    },
+    "person_id": {
+      "$ref": "common.json#/$defs/person_id"
+    },
+    "person2_id": {
+      "$ref": "common.json#/$defs/person_id"
+    },
+    "actors": {
+      "type": "array",
+      "items": {
+        "$ref": "common.json#/$defs/actor"
+      }
+    },
+    "outcome": {
+      "type": "string"
+    },
+    "points": {
+      "type": "integer"
+    },
+    "score1": {
+      "type": "integer"
+    },
+    "score2": {
+      "type": "integer"
+    },
+    "x": {
+      "type": "number"
+    },
+    "y": {
+      "type": "number"
+    },
+    "z": {
+      "type": "number"
+    },
+    "distance": {
+      "type": "number"
+    },
+    "duration_ms": {
+      "type": "integer"
+    },
+    "speed": {
+      "type": "number"
+    },
+    "value": {
+      "type": "number"
+    },
+    "attempt": {
+      "type": "integer"
+    },
+    "target": {
+      "type": "string"
+    },
+    "text": {
+      "type": "string"
+    },
+    "detail": {
+      "$ref": "common.json#/$defs/detail"
+    }
+  },
+  "unevaluatedProperties": false
+}

@@ -1,0 +1,18 @@
+cfu: "0.2"
+id: swimming
+version: 0.1.0
+extends: ranked-field
+sports: [swimming]
+shape: "ranked-field: heats, semifinals and finals are child events of the event (one medal set); 50 m splits are segments with per-swimmer results; relay legs are participants with leg."
+disciplines: [freestyle, backstroke, breaststroke, butterfly, individual-medley, freestyle-relay, medley-relay, mixed-relay, open-water]
+segment_kinds:
+  split: {top_level: false, label: "{n}x50 m"}
+  leg: {top_level: true}
+result:
+  qualified_marks: [Q, q, QSO, R]
+detail_keys:
+  event:
+    pool_length_m: {type: int, unit: m}
+  result:
+    reaction_time_ms: {type: int, unit: ms}
+stats: []

@@ -1,0 +1,22 @@
+cfu: "0.2"
+id: bat-and-ball
+version: 0.1.0
+extends: core
+sports: []
+shape: "Two sides take turns batting in innings; each delivery from a bowler or pitcher to a batter is an action."
+event_kinds: [season, phase, group, series, tournament, round, game, match]
+clock: {direction: none}
+result:
+  value_kind: score
+  better: higher
+  statuses: [win, loss, draw, no-result, finished]   # finished = standings rows on season, group or tournament events
+participant:
+  detail:
+    batting_order: {type: int}
+action_types:
+  delivery:
+    class: delivery
+    person_id: batter facing
+    person2_id: bowler or pitcher
+stats: []
+checks: [two-competitors, winner-and-loser, scores-monotonic]

@@ -1,0 +1,31 @@
+cfu: "0.2"
+id: chess
+version: 0.1.0
+extends: board
+sports: [chess]
+shape: "board: tournament → round (or match) → game; each half-move is an action with SAN notation, clock and engine evaluation in detail."
+disciplines: [classical, rapid, blitz, bullet, armageddon, chess960]
+participant:
+  detail:
+    title: {type: string, description: "GM, IM, WGM … as the source states"}
+result:
+  methods: [checkmate, resignation, time-forfeit, stalemate, agreement, repetition, fifty-move, insufficient-material, adjudication, forfeit]
+action_types:
+  move:
+    class: move
+    person_id: player who moved
+    detail:
+      san: {type: string}
+      uci: {type: string}
+      ply: {type: int}
+      eval_cp: {type: int, unit: centipawns, description: "engine evaluation from white's view, derived"}
+      mate_in: {type: int}
+      annotation: {type: string, description: "?!, ?, ??, !, !!"}
+detail_keys:
+  event:
+    time_control: {type: string, description: "PGN TimeControl, e.g. '900+10'"}
+    eco: {type: string}
+    opening: {type: string}
+    variant: {type: string}
+stats:
+  - {name: accuracy, scope: [person], unit: pct, derived: true, model: "named per source"}

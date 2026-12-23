@@ -1,0 +1,400 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/shitrus/competition-format-universal/v0.2.0/schema/profile.json",
+  "title": "CFU 0.2 profile file",
+  "description": "Format of profiles/*.yaml (SPEC section 8). Profiles hold vocabulary, checks and documentation only.",
+  "type": "object",
+  "required": [
+    "cfu",
+    "id",
+    "version",
+    "extends",
+    "sports",
+    "shape"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "cfu": {
+      "const": "0.2"
+    },
+    "id": {
+      "$ref": "common.json#/$defs/slug"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "extends": {
+      "anyOf": [
+        {
+          "$ref": "common.json#/$defs/slug"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "sports": {
+      "type": "array",
+      "items": {
+        "$ref": "common.json#/$defs/slug"
+      }
+    },
+    "shape": {
+      "type": "string"
+    },
+    "event_kinds": {
+      "type": "array",
+      "items": {
+        "$ref": "common.json#/$defs/event_kind"
+      }
+    },
+    "phases": {
+      "type": "array",
+      "items": {
+        "$ref": "common.json#/$defs/phase"
+      }
+    },
+    "event_statuses": {
+      "type": "array",
+      "items": {
+        "$ref": "common.json#/$defs/event_status"
+      }
+    },
+    "disciplines": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "segment_kinds": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "top_level": {
+            "type": "boolean"
+          },
+          "extra": {
+            "type": "boolean"
+          },
+          "label": {
+            "type": "string"
+          },
+          "parent": {
+            "type": "string"
+          },
+          "regulation_ms": {
+            "type": "integer"
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "clock": {
+      "type": "object",
+      "properties": {
+        "direction": {
+          "enum": [
+            "down",
+            "up",
+            "none"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "units": {
+      "type": "object",
+      "properties": {
+        "distance": {
+          "enum": [
+            "m",
+            "yd",
+            "ft"
+          ]
+        },
+        "speed": {
+          "enum": [
+            "kmh",
+            "mph"
+          ]
+        },
+        "coordinates": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "result": {
+      "type": "object",
+      "properties": {
+        "value_kind": {
+          "$ref": "common.json#/$defs/value_kind"
+        },
+        "better": {
+          "$ref": "common.json#/$defs/better"
+        },
+        "statuses": {
+          "type": "array",
+          "items": {
+            "$ref": "common.json#/$defs/result_status"
+          }
+        },
+        "value_kinds": {
+          "type": "array",
+          "items": {
+            "$ref": "common.json#/$defs/value_kind"
+          }
+        },
+        "methods": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "awards": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "record_marks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "qualified_marks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "participant": {
+      "type": "object",
+      "properties": {
+        "roles": {
+          "type": "array",
+          "items": {
+            "$ref": "common.json#/$defs/role"
+          }
+        },
+        "lineup": {
+          "type": "array",
+          "items": {
+            "$ref": "common.json#/$defs/lineup"
+          }
+        },
+        "positions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "detail": {
+          "$ref": "#/$defs/keys"
+        }
+      },
+      "additionalProperties": false
+    },
+    "action_classes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "action_types": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/action_type"
+      }
+    },
+    "sample_streams": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "frame": {
+            "type": "string"
+          },
+          "rate_hz": {
+            "type": "number"
+          },
+          "note": {
+            "type": "string"
+          },
+          "channels": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "unit": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "detail_keys": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/keys"
+      }
+    },
+    "stats": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "scope",
+          "unit"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+(\\.[a-z0-9_]+)*$"
+          },
+          "scope": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "person",
+                "team"
+              ]
+            }
+          },
+          "unit": {
+            "type": "string"
+          },
+          "better": {
+            "$ref": "common.json#/$defs/better"
+          },
+          "summable": {
+            "type": "boolean"
+          },
+          "derived": {
+            "type": "boolean"
+          },
+          "model": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "check_definitions": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sources": {
+      "type": "object",
+      "additionalProperties": {
+        "enum": [
+          "L1",
+          "L2",
+          "L3",
+          "L4"
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "keys": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "enum": [
+              "int",
+              "float",
+              "string",
+              "bool"
+            ]
+          },
+          "unit": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "action_type": {
+      "type": "object",
+      "required": [
+        "class"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "class": {
+          "$ref": "common.json#/$defs/action_class"
+        },
+        "subtypes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "outcomes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "person_id": {
+          "type": "string"
+        },
+        "person2_id": {
+          "type": "string"
+        },
+        "actor_roles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "value": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        },
+        "detail": {
+          "$ref": "#/$defs/keys"
+        }
+      }
+    }
+  }
+}

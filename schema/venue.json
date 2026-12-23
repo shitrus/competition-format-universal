@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/shitrus/competition-format-universal/v0.2.0/schema/venue.json",
+  "title": "CFU 0.2 venue",
+  "description": "A place where events happen. Every row also carries the base columns.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "common.json#/$defs/base"
+    }
+  ],
+  "required": [
+    "venue_id",
+    "name"
+  ],
+  "properties": {
+    "venue_id": {
+      "$ref": "common.json#/$defs/venue_id"
+    },
+    "name": {
+      "type": "string"
+    },
+    "city": {
+      "type": "string"
+    },
+    "region": {
+      "type": "string"
+    },
+    "country": {
+      "$ref": "common.json#/$defs/ioc"
+    },
+    "latitude": {
+      "type": "number"
+    },
+    "longitude": {
+      "type": "number"
+    },
+    "timezone": {
+      "type": "string"
+    },
+    "surface": {
+      "type": "string"
+    },
+    "indoor": {
+      "type": "boolean"
+    },
+    "capacity": {
+      "type": "integer"
+    },
+    "superseded_by": {
+      "$ref": "common.json#/$defs/venue_id"
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "$ref": "common.json#/$defs/venue_alias"
+      }
+    },
+    "detail": {
+      "$ref": "common.json#/$defs/detail"
+    }
+  },
+  "unevaluatedProperties": false
+}

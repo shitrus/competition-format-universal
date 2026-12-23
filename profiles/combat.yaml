@@ -1,0 +1,22 @@
+cfu: "0.2"
+id: combat
+version: 0.1.0
+extends: core
+sports: []
+shape: "Two entrants per bout; a winner and a method; tournaments and brackets are the event tree above the bout (round events, with seeds on participants)."
+event_kinds: [season, edition, tournament, group, round, day, bout]
+clock: {direction: down}
+segment_kinds:
+  round: {top_level: true}
+result:
+  value_kind: none
+  statuses: [win, loss, draw, no-result, walkover, absent, dsq, withdrawn, finished, eliminated]
+detail_keys:
+  event:
+    bracket_slot: {type: string, description: "position of this bout in the draw, e.g. 'QF2'"}
+    next_event_id: {type: string, description: "bout the winner goes to"}
+    weight_class: {type: string}
+  result:
+    time_ms: {type: int, unit: ms, description: "time into the bout when it was decided"}
+stats: []
+checks: [two-competitors, winner-and-loser]

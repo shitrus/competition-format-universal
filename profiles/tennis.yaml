@@ -1,0 +1,58 @@
+cfu: "0.2"
+id: tennis
+version: 0.1.0
+extends: net-and-rally
+sports: [tennis]
+shape: "net-and-rally: sets split into games (and tiebreaks); each point is an action, its shots child actions."
+disciplines: [singles, doubles, mixed-doubles]
+segment_kinds:
+  set: {top_level: true, label: "Set {n}"}
+  game: {top_level: false, parent: set, note: "slot = server"}
+  tiebreak: {top_level: false, parent: set, extra: true}
+units:
+  speed: kmh
+  coordinates: "court metres, origin at the centre of the net, x across, y along"
+participant:
+  positions: []
+  detail:
+    seed: {type: int}
+    entry: {type: string, description: "how the player got in: WC wild card, Q qualifier, LL lucky loser, PR protected ranking ..."}
+    world_ranking: {type: int, description: "tour ranking when the tournament started"}
+action_types:
+  point:
+    class: rally
+    outcomes: [won]
+    person_id: server
+    person2_id: returner
+    detail:
+      score_before: {type: string, description: "point score before, e.g. '30-15'"}
+      rally_count: {type: int}
+      serve_number: {type: int, description: "1 or 2"}
+      ending: {type: string, description: "winner, forced-error, unforced-error, ace, double-fault"}
+      mcp_code: {type: string, description: "Match Charting Project shot notation for the point"}
+  serve: {class: delivery, outcomes: [ace, fault, in, let]}
+  shot:
+    class: touch
+    subtypes: [forehand, backhand, volley, smash, drop, lob, slice]
+    outcomes: [in, winner, forced-error, unforced-error]
+detail_keys:
+  event:
+    surface: {type: string}
+    draw_size: {type: int}
+    tournament_level: {type: string, description: "the source's level code: G major, M Masters 1000, F finals, D team cup ..."}
+    duration_min: {type: int, unit: min}
+    date_basis: {type: string, description: "tournament-start when the source has no match date"}
+  result:
+    tiebreak_points: {type: int}
+stats:
+  - {name: aces, scope: [person], unit: count}
+  - {name: double_faults, scope: [person], unit: count}
+  - {name: first_serves_in, scope: [person], unit: count}
+  - {name: first_serves, scope: [person], unit: count}
+  - {name: first_serve_points_won, scope: [person], unit: count}
+  - {name: second_serve_points_won, scope: [person], unit: count}
+  - {name: service_games, scope: [person], unit: count}
+  - {name: break_points_saved, scope: [person], unit: count}
+  - {name: break_points_faced, scope: [person], unit: count}
+  - {name: winners, scope: [person], unit: count}
+  - {name: unforced_errors, scope: [person], unit: count}

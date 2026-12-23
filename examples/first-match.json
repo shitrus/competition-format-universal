@@ -1,0 +1,76 @@
+{
+ "cfu": "0.2",
+ "profile": "association-football",
+ "note": "Invented for this repository: a football match Harbour Town won 2-1, in as few rows as possible (see the README). A full level 1 set also has the competition and crosswalk rows (SPEC section 9).",
+ "events": [
+  {
+   "event_id": "EDEM0F1RST0",
+   "kind": "game",
+   "status": "final",
+   "level": 1,
+   "date": "2030-05-04",
+   "name": "Harbour Town v Hill City",
+   "source_id": "2041",
+   "source": "demo",
+   "data_version": 1
+  }
+ ],
+ "participants": [
+  {
+   "participant_id": "EDEM0F1RST0/p1",
+   "event_id": "EDEM0F1RST0",
+   "slot": 1,
+   "side": "home",
+   "role": "competitor",
+   "team_id": "TDEM0F101",
+   "source": "demo",
+   "data_version": 1
+  },
+  {
+   "participant_id": "EDEM0F1RST0/p2",
+   "event_id": "EDEM0F1RST0",
+   "slot": 2,
+   "side": "away",
+   "role": "competitor",
+   "team_id": "TDEM0F102",
+   "source": "demo",
+   "data_version": 1
+  }
+ ],
+ "results": [
+  {
+   "event_id": "EDEM0F1RST0",
+   "participant_id": "EDEM0F1RST0/p1",
+   "slot": 1,
+   "status": "win",
+   "score": 2,
+   "source": "demo",
+   "data_version": 1
+  },
+  {
+   "event_id": "EDEM0F1RST0",
+   "participant_id": "EDEM0F1RST0/p2",
+   "slot": 2,
+   "status": "loss",
+   "score": 1,
+   "source": "demo",
+   "data_version": 1
+  }
+ ],
+ "teams": [
+  {
+   "team_id": "TDEM0F101",
+   "kind": "team",
+   "name": "Harbour Town",
+   "source": "demo",
+   "data_version": 1
+  },
+  {
+   "team_id": "TDEM0F102",
+   "kind": "team",
+   "name": "Hill City",
+   "source": "demo",
+   "data_version": 1
+  }
+ ]
+}

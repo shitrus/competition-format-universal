@@ -1,0 +1,126 @@
+cfu: "0.2"
+id: american-football
+version: 0.2.1
+extends: team-timed
+sports: [american-football]
+shape: "team-timed: quarters plus a drive axis; one action per play (scrimmage, kick, penalty), players credited through person_id/person2_id/actors."
+disciplines: [tackle]
+segment_kinds:
+  quarter: {top_level: true, label: "Q{n}", regulation_ms: 900000}
+  overtime: {top_level: true, extra: true, label: "OT{n}"}
+  drive: {top_level: false, note: "slot = offense; detail drive_result, plays, top_ms, start_yardline_100, first_downs"}
+units:
+  distance: yd
+  speed: mph
+  coordinates: "y = yards from the opponent's goal line (yardline_100, 0-100) for the line of scrimmage; x unused"
+result:
+  methods: []
+participant:
+  positions: [QB, RB, FB, WR, TE, OL, C, G, T, DL, DE, DT, LB, CB, S, DB, K, P, LS, KR, PR]
+action_types:
+  pass:
+    class: play
+    subtypes: [short-left, short-middle, short-right, deep-left, deep-middle, deep-right, spike, unknown]
+    outcomes: [complete, incomplete, intercepted, touchdown, sack]
+    person_id: passer
+    person2_id: targeted receiver
+    actor_roles: [tackler, assist_tackler, defender, sacker, interceptor, fumbler, recoverer, tackle_for_loss, pass_breakup, forced_fumble, hurrier, penalized, returner, kicker, rusher, lateral]
+    value: "expected points added (derived, model named in event detail epa_model)"
+    detail:
+      down: {type: int}
+      ydstogo: {type: int, unit: yd}
+      air_yards: {type: int, unit: yd}
+      yac: {type: int, unit: yd, description: "yards after catch"}
+      pass_location: {type: string}
+      shotgun: {type: bool}
+      no_huddle: {type: bool}
+      wp: {type: float, description: "win probability before the play, derived"}
+      first_down: {type: bool}
+      pass_length: {type: string, description: "short or deep"}
+  rush:
+    class: play
+    subtypes: [left-end, left-tackle, left-guard, middle, right-guard, right-tackle, right-end, scramble, kneel]
+    outcomes: [gain, loss, no-gain, touchdown, fumble]
+    person_id: ball carrier
+    actor_roles: [tackler, assist_tackler, fumbler, recoverer, tackle_for_loss, forced_fumble, sacker, interceptor, pass_breakup, hurrier, penalized, returner, kicker, defender, passer, receiver, lateral]
+    value: "expected points added (derived)"
+    detail:
+      down: {type: int}
+      ydstogo: {type: int, unit: yd}
+      run_location: {type: string}
+      run_gap: {type: string}
+      first_down: {type: bool}
+      line_yards: {type: float, unit: yd, description: "offensive line yards credit (derived)"}
+      stuffed: {type: bool, description: "run stopped at or behind the line"}
+      wp: {type: float, description: "win probability before the play, derived"}
+  kick:
+    class: attempt
+    subtypes: [kickoff, punt, field-goal, extra-point, onside]
+    outcomes: [made, missed, blocked, touchback, returned, fair-catch, out-of-bounds, downed]
+    person_id: kicker or punter
+    person2_id: returner
+    detail:
+      kick_distance: {type: int, unit: yd}
+      return_yards: {type: int, unit: yd}
+  two_point:
+    class: attempt
+    outcomes: [made, missed]
+    person_id: passer or rusher
+    person2_id: receiver
+  penalty:
+    class: discipline
+    subtypes: [offensive-holding, defensive-holding, false-start, offside, pass-interference, personal-foul, delay-of-game, other]
+    outcomes: [accepted, declined, offsetting]
+    person_id: penalized player
+    detail:
+      penalty_yards: {type: int, unit: yd}
+  timeout: {class: stoppage}
+detail_keys:
+  action:
+    success: {type: bool, description: "successful play by the EPA/success-rate definition (derived)"}
+    garbage_time: {type: bool, description: "play in garbage time (derived)"}
+    wpa: {type: float, description: "win probability added (derived)"}
+    tackle_type: {type: string, description: "solo, assisted, sack, tfl as the source credits the tackle"}
+    down: {type: int, description: "down before the play, on any play type"}
+    ydstogo: {type: int, unit: yd, description: "yards to go before the play, on any play type"}
+    shotgun: {type: bool}
+    no_huddle: {type: bool}
+    stuffed: {type: bool, description: "run stopped at or behind the line (false on non-runs when the source says so)"}
+    epa: {type: float, description: "expected points added on any play type (derived; pass and rush also carry it in value)"}
+    air_yards: {type: int, unit: yd, description: "on any play the source charts as a pass (a pass wiped out by a penalty included)"}
+    yac: {type: int, unit: yd, description: "yards after catch, on any play the source charts as a pass"}
+    pass_length: {type: string, description: "short or deep, on any play the source charts as a pass"}
+    pass_location: {type: string}
+    run_location: {type: string, description: "on any play the source charts as a run"}
+    line_yards: {type: float, unit: yd, description: "offensive line yards credit (derived), on any play the source charts as a run"}
+  event:
+    epa_model: {type: string, description: "model behind action.value, e.g. my-ep-model-v1"}
+  segment:
+    drive_result: {type: string}
+    plays: {type: int}
+    top_ms: {type: int, unit: ms}
+    start_yardline_100: {type: int, unit: yd}
+    first_downs: {type: int}
+stats:
+  - {name: passing.completions, scope: [person, team], unit: count, better: higher, summable: true}
+  - {name: passing.attempts, scope: [person, team], unit: count, summable: true}
+  - {name: passing.yards, scope: [person, team], unit: yd, better: higher, summable: true}
+  - {name: passing.touchdowns, scope: [person, team], unit: count, better: higher, summable: true}
+  - {name: passing.interceptions, scope: [person, team], unit: count, better: lower, summable: true}
+  - {name: rushing.attempts, scope: [person, team], unit: count, summable: true}
+  - {name: rushing.yards, scope: [person, team], unit: yd, better: higher, summable: true}
+  - {name: rushing.touchdowns, scope: [person, team], unit: count, better: higher, summable: true}
+  - {name: receiving.receptions, scope: [person], unit: count, better: higher, summable: true}
+  - {name: receiving.targets, scope: [person], unit: count, summable: true}
+  - {name: receiving.yards, scope: [person], unit: yd, better: higher, summable: true}
+  - {name: defense.tackles, scope: [person, team], unit: count, summable: true}
+  - {name: defense.sacks, scope: [person, team], unit: count, summable: true}
+  - {name: kicking.fg_made, scope: [person, team], unit: count, summable: true}
+  - {name: kicking.fg_attempts, scope: [person, team], unit: count, summable: true}
+  - {name: team.first_downs, scope: [team], unit: count}
+  - {name: team.total_yards, scope: [team], unit: yd}
+  - {name: team.turnovers, scope: [team], unit: count, better: lower}
+  - {name: team.penalties, scope: [team], unit: count, better: lower}
+  - {name: team.possession_ms, scope: [team], unit: ms}
+  - {name: epa.total, scope: [person, team], unit: points, derived: true, model: "named in event detail epa_model"}
+checks: [box-sums-to-team]

@@ -1,0 +1,130 @@
+cfu: "0.2"
+id: association-football
+version: 0.2.1
+extends: team-timed
+sports: [association-football]
+shape: "team-timed with an up-counting clock: halves, extra time, penalty shootout; key events plus commentary, located shots when a source has them."
+segment_kinds:
+  half: {top_level: true, label: "H{n}", regulation_ms: 2700000}
+  overtime: {top_level: true, extra: true, label: "ET{n}", regulation_ms: 900000}
+  shootout: {top_level: true, extra: true, label: "PSO"}
+  round: {top_level: true, label: "MD{n}"}   # a matchday of a season: segment of the season event; season-to-date team stats hang on it
+clock: {direction: up}
+units:
+  distance: m
+  coordinates: "pitch as a fraction of length and width (0-1), attacking left to right"
+participant:
+  positions: [G, D, M, F, GK, DF, MF, FW, SUB]
+result:
+  statuses: [win, loss, draw, no-result]
+  methods: [regulation, extra-time, penalties, awarded]
+action_types:
+  shot:
+    class: attempt
+    subtypes: [right-foot, left-foot, header, penalty, free-kick, own-goal, shootout]
+    outcomes: [scored, saved, missed, blocked, post]
+    person_id: shooter
+    person2_id: assister
+    value: "expected goals (derived), when the source has it"
+  corner: {class: play}
+  offside: {class: discipline}
+  commentary:
+    class: other
+    note: "a commentary line with no structured event; text holds the line"
+  var: {class: review, outcomes: [upheld, overturned, stands]}
+  carry: {class: play, person_id: carrier}
+  ball_receipt: {class: touch, outcomes: [complete, incomplete], person_id: receiver}
+  duel: {class: play, subtypes: [aerial, ground, tackle], outcomes: [won, lost], person_id: player}
+  pressure: {class: play, person_id: presser}
+  interception: {class: touch, outcomes: [won, lost], person_id: player}
+  clearance: {class: touch, person_id: player}
+  dribble: {class: play, outcomes: [complete, incomplete], person_id: dribbler}
+  recovery: {class: touch, person_id: player}
+  goalkeeper: {class: touch, subtypes: [save, claim, punch, keeper-sweeper, collected, smother, other], person_id: goalkeeper}
+  possession: {class: play, note: "a player's possession spell (tracking-derived event sets)", person_id: player}
+  off_ball_run: {class: play, note: "a run without the ball (tracking-derived event sets)", person_id: runner}
+detail_keys:
+  action:
+    added_time_ms: {type: int, unit: ms, description: "stoppage-time part of the clock (45+2 = clock 45:00, added 2:00)"}
+    end_x: {type: float, description: "end point of the pass, carry or shot, fraction of length (profile frame)"}
+    end_y: {type: float, description: "end point, fraction of width (profile frame)"}
+    end_z: {type: float, unit: m, description: "shot height at the end point"}
+    goal_y: {type: float, description: "shot position across the goal mouth, 0-1 from the left post"}
+    goal_z: {type: float, description: "shot position up the goal mouth, 0-1 from the ground to the crossbar"}
+    set_piece: {type: string, description: "corner, free-kick, throw-in, goal-kick, kick-off, penalty"}
+stats:
+  - {name: goals, scope: [person, team], unit: count, better: higher, summable: true}
+  - {name: assists, scope: [person, team], unit: count, summable: true}
+  - {name: shots, scope: [person, team], unit: count, summable: true}
+  - {name: shots_on_target, scope: [person, team], unit: count, summable: true}
+  - {name: possession_pct, scope: [team], unit: pct}
+  - {name: corners, scope: [team], unit: count}
+  - {name: fouls, scope: [person, team], unit: count, summable: true}
+  - {name: yellow_cards, scope: [person, team], unit: count, summable: true}
+  - {name: red_cards, scope: [person, team], unit: count, summable: true}
+  - {name: saves, scope: [person, team], unit: count, summable: true}
+  - {name: minutes, scope: [person], unit: min}
+  - {name: shots_hit_woodwork, scope: [team], unit: count, description: "shots that hit the post or bar"}
+  - {name: xg, scope: [team], unit: goals, derived: true, model: "named per source", description: "expected goals"}
+  - {name: headed_goals, scope: [team], unit: count, description: "headed goals"}
+  - {name: goals_inside_box, scope: [team], unit: count, description: "goals from inside the penalty area"}
+  - {name: shots_inside_box, scope: [team], unit: count, description: "shots from inside the penalty area"}
+  - {name: goals_outside_box, scope: [team], unit: count, description: "goals from outside the penalty area"}
+  - {name: shots_outside_box, scope: [team], unit: count, description: "shots from outside the penalty area"}
+  - {name: goals_from_left, scope: [team], unit: count, description: "goals from attacks on the left"}
+  - {name: goals_from_right, scope: [team], unit: count, description: "goals from attacks on the right"}
+  - {name: shots_from_left, scope: [team], unit: count, description: "shots from attacks on the left"}
+  - {name: shots_from_right, scope: [team], unit: count, description: "shots from attacks on the right"}
+  - {name: counterattack_goals, scope: [team], unit: count, description: "goals on counterattack"}
+  - {name: counterattack_shots, scope: [team], unit: count, description: "shots from counterattacks"}
+  - {name: big_chances, scope: [team], unit: count, description: "chances the source rates as clear"}
+  - {name: big_chances_scored, scope: [team], unit: count, description: "big chances scored"}
+  - {name: big_chances_missed, scope: [team], unit: count, description: "big chances not scored"}
+  - {name: open_play_goals, scope: [team], unit: count, description: "goals from open play"}
+  - {name: set_piece_goals, scope: [team], unit: count, description: "goals from set pieces"}
+  - {name: free_kick_goals, scope: [team], unit: count, description: "goals from free kicks"}
+  - {name: throw_in_goals, scope: [team], unit: count, description: "goals from throw-ins"}
+  - {name: corner_goals, scope: [team], unit: count, description: "goals from corner kicks"}
+  - {name: corner_shots, scope: [team], unit: count, description: "shots from corner kicks"}
+  - {name: open_play_cross_goals, scope: [team], unit: count, description: "goals from crosses from open play"}
+  - {name: substitute_goals, scope: [team], unit: count, description: "goals by substitutes"}
+  - {name: set_piece_goals_pct, scope: [team], unit: pct, description: "share of goals that came from set pieces"}
+  - {name: passes, scope: [team], unit: count, description: "passes"}
+  - {name: pass_accuracy_pct, scope: [team], unit: pct, description: "share of passes completed"}
+  - {name: passes_misplaced, scope: [team], unit: count, description: "misplaced passes"}
+  - {name: offsides, scope: [team], unit: count, description: "offsides"}
+  - {name: offsides_against, scope: [team], unit: count, description: "opponents' offsides"}
+  - {name: crosses, scope: [team], unit: count, description: "crosses"}
+  - {name: cross_accuracy_pct, scope: [team], unit: pct, description: "share of crosses completed"}
+  - {name: open_play_crosses, scope: [team], unit: count, description: "crosses from open play"}
+  - {name: aerials_won_pct, scope: [team], unit: pct, description: "share of aerial duels won"}
+  - {name: goals_against, scope: [team], unit: count, description: "goals conceded"}
+  - {name: xg_against, scope: [team], unit: goals, derived: true, model: "named per source", description: "expected goals of the opponent"}
+  - {name: clearances, scope: [team], unit: count, description: "clearances"}
+  - {name: headed_goals_against, scope: [team], unit: count, description: "headed goals conceded"}
+  - {name: goals_against_inside_box, scope: [team], unit: count, description: "goals conceded from inside the penalty area"}
+  - {name: shots_against_inside_box, scope: [team], unit: count, description: "shots conceded from inside the penalty area"}
+  - {name: goals_against_outside_box, scope: [team], unit: count, description: "goals conceded from outside the penalty area"}
+  - {name: shots_against_outside_box, scope: [team], unit: count, description: "shots conceded from outside the penalty area"}
+  - {name: goals_against_from_left, scope: [team], unit: count, description: "goals conceded from attacks on the left"}
+  - {name: goals_against_from_right, scope: [team], unit: count, description: "goals conceded from attacks on the right"}
+  - {name: shots_against_from_left, scope: [team], unit: count, description: "shots conceded from attacks on the left"}
+  - {name: shots_against_from_half_left, scope: [team], unit: count, description: "shots conceded from attacks on the half-left"}
+  - {name: counterattack_goals_against, scope: [team], unit: count, description: "goals conceded on counterattack"}
+  - {name: counterattack_shots_against, scope: [team], unit: count, description: "shots faced from counterattacks"}
+  - {name: open_play_goals_against, scope: [team], unit: count, description: "goals conceded from open play"}
+  - {name: set_piece_goals_against, scope: [team], unit: count, description: "goals conceded from set pieces"}
+  - {name: free_kick_goals_against, scope: [team], unit: count, description: "goals conceded from free kicks"}
+  - {name: throw_in_goals_against, scope: [team], unit: count, description: "goals conceded from throw-ins"}
+  - {name: corner_goals_against, scope: [team], unit: count, description: "goals conceded from corner kicks"}
+  - {name: corner_shots_against, scope: [team], unit: count, description: "shots faced from corner kicks"}
+  - {name: open_play_cross_goals_against, scope: [team], unit: count, description: "goals conceded from crosses from open play"}
+  - {name: crosses_against, scope: [team], unit: count, description: "crosses conceded"}
+  - {name: crosses_against_from_left, scope: [team], unit: count, description: "crosses conceded from the left"}
+  - {name: crosses_against_from_right, scope: [team], unit: count, description: "crosses conceded from the right"}
+  - {name: big_chances_against, scope: [team], unit: count, description: "big chances given up"}
+  - {name: set_piece_goals_against_pct, scope: [team], unit: pct, description: "share of goals conceded that came from set pieces"}
+  - {name: distance_km, scope: [team], unit: km, description: "distance covered by the whole team"}
+  - {name: sprints, scope: [team], unit: count, description: "sprints"}
+  - {name: sprint_distance_km, scope: [team], unit: km, description: "distance covered while sprinting"}
+  - {name: high_speed_runs, scope: [team], unit: count, description: "high-speed runs"}

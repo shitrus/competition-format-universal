@@ -1,0 +1,17 @@
+cfu: "0.2"
+id: australian-football
+version: 0.1.0
+extends: team-timed
+sports: [australian-football]
+shape: "team-timed: four quarters; a goal is 6 points, a behind 1, so a score is goals * 6 + behinds."
+segment_kinds:
+  quarter: {top_level: true, label: "Q{n}", regulation_ms: 1200000, note: "20 min plus time on; 16 min in 2020"}
+  extra-time: {top_level: true, extra: true, label: "ET{n}"}
+clock: {direction: up}
+detail_keys:
+  event:
+    replay: {type: bool, description: "a drawn final played again"}
+stats:
+  - {name: goals, scope: [person, team], unit: count, better: higher, summable: true, description: "6 points each"}
+  - {name: behinds, scope: [person, team], unit: count, summable: true, description: "1 point each"}
+checks: [two-competitors]

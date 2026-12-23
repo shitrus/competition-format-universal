@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/shitrus/competition-format-universal/v0.2.0/schema/segment.json",
+  "title": "CFU 0.2 segment",
+  "description": "An ordered unit inside one event (quarter, innings, over, set, lap, leg, shooting stage, drive). Every row also carries the base columns.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "common.json#/$defs/base"
+    }
+  ],
+  "required": [
+    "segment_id",
+    "event_id",
+    "kind",
+    "number"
+  ],
+  "properties": {
+    "segment_id": {
+      "$ref": "common.json#/$defs/segment_id"
+    },
+    "event_id": {
+      "$ref": "common.json#/$defs/event_id"
+    },
+    "kind": {
+      "type": "string"
+    },
+    "number": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "label": {
+      "type": "string"
+    },
+    "parent_segment_id": {
+      "$ref": "common.json#/$defs/segment_id"
+    },
+    "slot": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "extra": {
+      "type": "boolean"
+    },
+    "start_clock_ms": {
+      "type": "integer"
+    },
+    "end_clock_ms": {
+      "type": "integer"
+    },
+    "start_time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "end_time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "detail": {
+      "$ref": "common.json#/$defs/detail"
+    }
+  },
+  "unevaluatedProperties": false
+}

@@ -1,0 +1,58 @@
+cfu: "0.2"
+id: baseball
+version: 0.1.0
+extends: bat-and-ball
+sports: [baseball]
+shape: "bat-and-ball: innings split into half-innings; each plate appearance is an action with its pitches as child actions."
+segment_kinds:
+  inning: {top_level: true, label: "{n}"}
+  half-inning: {top_level: false, parent: inning, note: "number 1 = top, 2 = bottom; slot = batting side"}
+units:
+  distance: ft
+  speed: mph
+  coordinates: "pitch location: x = horizontal at the plate (ft, catcher's view, 0 = centre), z = height (ft); batted ball: hit coordinates as the source gives them in detail"
+participant:
+  positions: [P, C, 1B, 2B, 3B, SS, LF, CF, RF, DH, PH, PR, OF, IF]
+action_types:
+  plate_appearance:
+    class: play
+    subtypes: [single, double, triple, home-run, walk, intentional-walk, hit-by-pitch, strikeout, field-out, grounded-into-double-play, sac-fly, sac-bunt, fielders-choice, error, catcher-interference, other]
+    outcomes: [hit, out, on-base, error]
+    person_id: batter
+    person2_id: pitcher
+    actor_roles: [fielder, runner_on_1b, runner_on_2b, runner_on_3b, runner_scored]
+    value: "runs batted in"
+    detail:
+      outs_after: {type: int}
+      balls: {type: int}
+      strikes: {type: int}
+      launch_speed_mph: {type: float, unit: mph}
+      launch_angle_deg: {type: float, unit: deg}
+      hit_distance_ft: {type: float, unit: ft}
+  pitch:
+    class: delivery
+    subtypes: [FF, SI, FC, SL, ST, CU, KC, CH, FS, KN, EP, other]
+    outcomes: [ball, called-strike, swinging-strike, foul, in-play, hit-by-pitch, pitchout]
+    person_id: batter
+    person2_id: pitcher
+    detail:
+      spin_rpm: {type: float}
+      pitch_number: {type: int, description: "pitch of the plate appearance"}
+  stolen_base: {class: play, outcomes: [safe, caught], person_id: runner}
+stats:
+  - {name: batting.ab, scope: [person, team], unit: count, summable: true}
+  - {name: batting.r, scope: [person, team], unit: count, summable: true}
+  - {name: batting.h, scope: [person, team], unit: count, summable: true}
+  - {name: batting.rbi, scope: [person, team], unit: count, summable: true}
+  - {name: batting.hr, scope: [person, team], unit: count, summable: true}
+  - {name: batting.bb, scope: [person, team], unit: count, summable: true}
+  - {name: batting.so, scope: [person, team], unit: count, summable: true}
+  - {name: pitching.outs, scope: [person, team], unit: count, summable: true, description: "innings pitched x 3"}
+  - {name: pitching.h, scope: [person, team], unit: count, summable: true}
+  - {name: pitching.er, scope: [person, team], unit: count, better: lower, summable: true}
+  - {name: pitching.bb, scope: [person, team], unit: count, summable: true}
+  - {name: pitching.so, scope: [person, team], unit: count, summable: true}
+  - {name: pitching.pitches, scope: [person, team], unit: count, summable: true}
+  - {name: fielding.e, scope: [person, team], unit: count, summable: true}
+  - {name: team.lob, scope: [team], unit: count}
+checks: [linescore-sums-to-final, last-action-score-equals-final, box-sums-to-team]

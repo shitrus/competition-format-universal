@@ -1,0 +1,26 @@
+cfu: "0.2"
+id: sumo
+version: 0.1.0
+extends: combat
+sports: [sumo]
+shape: "combat: tournament (basho) → division group → day → bout; the winning technique (kimarite) is the result method."
+event_kinds: [tournament, group, day, bout]
+disciplines: [makuuchi, juryo, makushita, sandanme, jonidan, jonokuchi]
+segment_kinds: {}
+participant:
+  positions: []
+  detail:
+    rank_label: {type: string, description: "banzuke rank as written, e.g. 'Yokozuna 1 East'"}
+    rank_value: {type: int, description: "numeric rank value; lower is higher rank"}
+    weight_kg: {type: float, unit: kg}
+result:
+  statuses: [win, loss, absent, walkover]
+  methods: [oshidashi, yorikiri, hatakikomi, hikiotoshi, uwatenage, shitatenage, tsukiotoshi, yoritaoshi, okuridashi, fusen, other]
+  awards: [winner, shukun-sho, kanto-sho, gino-sho]
+detail_keys:
+  result:
+    kimarite_jp: {type: string}
+stats:
+  - {name: wins, scope: [person], unit: count}
+  - {name: losses, scope: [person], unit: count}
+  - {name: absences, scope: [person], unit: count}

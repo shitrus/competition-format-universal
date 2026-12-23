@@ -1,0 +1,24 @@
+name: check
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -r requirements.txt
+      - name: Schemas are in step with the column tables
+        run: python tools/make_schemas.py && git diff --exit-code schema
+      - name: Profiles and examples
+        run: python tools/validate.py
+      - name: Rules for examples, and SPEC.md in step with them
+        run: python -m unittest discover tests
+      - name: Example package
+        run: python tools/check_package.py examples/packages/*.cfu

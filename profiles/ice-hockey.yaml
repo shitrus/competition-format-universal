@@ -1,0 +1,57 @@
+cfu: "0.2"
+id: ice-hockey
+version: 0.1.0
+extends: team-timed
+sports: [ice-hockey]
+shape: "team-timed: three periods, overtime, shootout; event log with located shots and on-ice players."
+segment_kinds:
+  period: {top_level: true, label: "P{n}", regulation_ms: 1200000}
+  overtime: {top_level: true, extra: true, label: "OT"}
+  shootout: {top_level: true, extra: true, label: "SO"}
+units:
+  distance: ft
+  coordinates: "rink feet, origin at centre ice, x along the length (-100..100), y across (-42.5..42.5)"
+participant:
+  positions: [C, LW, RW, F, D, G]
+action_types:
+  shot:
+    class: attempt
+    subtypes: [wrist, slap, snap, backhand, tip-in, deflected, wrap-around, penalty-shot, shootout]
+    outcomes: [scored, saved, missed, blocked, post]
+    person_id: shooter
+    person2_id: primary assister
+    actor_roles: [secondary_assister, goalie, blocker]
+    value: "expected goals (derived)"
+    detail:
+      shot_angle: {type: float, unit: deg}
+      strength: {type: string, description: "EV, PP, SH"}
+      empty_net: {type: bool}
+      home_skaters: {type: int}
+      away_skaters: {type: int}
+  faceoff: {class: play, person_id: winner, person2_id: loser}
+  hit: {class: play, person_id: hitter, person2_id: player hit}
+  giveaway: {class: play}
+  takeaway: {class: play}
+  penalty:
+    class: discipline
+    subtypes: [minor, major, misconduct, game-misconduct, match, penalty-shot]
+    person_id: penalized player
+    person2_id: drawn by
+    detail:
+      penalty_minutes: {type: int, unit: min}
+stats:
+  - {name: goals, scope: [person, team], unit: count, better: higher, summable: true}
+  - {name: assists, scope: [person], unit: count, better: higher, summable: true}
+  - {name: shots_on_goal, scope: [person, team], unit: count, summable: true}
+  - {name: hits, scope: [person, team], unit: count, summable: true}
+  - {name: blocked_shots, scope: [person, team], unit: count, summable: true}
+  - {name: penalty_minutes, scope: [person, team], unit: min, summable: true}
+  - {name: time_on_ice, scope: [person], unit: s}
+  - {name: faceoffs_won, scope: [person, team], unit: count, summable: true}
+  - {name: saves, scope: [person, team], unit: count, summable: true}
+  - {name: goals_against, scope: [person], unit: count, better: lower}
+  - {name: shots_against, scope: [person], unit: count}
+  - {name: plus_minus, scope: [person], unit: goals, better: higher}
+  - {name: giveaways, scope: [person, team], unit: count, better: lower, summable: true}
+  - {name: takeaways, scope: [person, team], unit: count, better: higher, summable: true}
+  - {name: xg, scope: [person, team], unit: goals, derived: true, model: "named per source"}

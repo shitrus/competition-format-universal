@@ -1,0 +1,54 @@
+cfu: "0.2"
+id: volleyball
+version: 0.2.0
+extends: net-and-rally
+sports: [volleyball]
+shape: "net-and-rally: sets; each rally is an action whose touches (serve, reception, set, attack, block, dig) are child actions."
+disciplines: [indoor, beach, snow, sitting]
+segment_kinds:
+  set: {top_level: true, label: "Set {n}"}
+units:
+  speed: kmh
+  coordinates: "court zones 1-9 in target; x/y in metres from the left back corner of the acting side when a source has them"
+participant:
+  positions: [outside-hitter, opposite, setter, middle-blocker, libero, defensive-specialist, S, OH, OPP, MB, L, DS]
+action_types:
+  serve:
+    class: delivery
+    outcomes: [ace, error, perfect, positive, ok, poor]
+    person_id: server
+    detail:
+      grade: {type: string, description: "DataVolley grade symbol as recorded: # + ! - = /"}
+      serve_kind: {type: string, description: "float, jump, jump-float"}
+  reception: {class: touch, outcomes: [perfect, positive, ok, poor, error, overpass], person_id: receiver, detail: {grade: {type: string}}}
+  set: {class: touch, outcomes: [perfect, positive, ok, poor, error], person_id: setter, detail: {grade: {type: string}}}
+  attack: {class: touch, outcomes: [kill, positive, ok, poor, error, blocked], person_id: attacker, detail: {grade: {type: string}}}
+  block: {class: touch, outcomes: [kill, positive, ok, poor, error], person_id: blocker, detail: {grade: {type: string}}}
+  dig: {class: touch, outcomes: [perfect, positive, ok, poor, error], person_id: digger, detail: {grade: {type: string}}}
+  freeball: {class: touch, person_id: player, detail: {grade: {type: string}}}
+  challenge: {class: review, outcomes: [upheld, overturned, stands]}
+  sanction: {class: discipline, subtypes: [warning, yellow, red, expulsion, disqualification, delay]}
+detail_keys:
+  action:
+    start_zone: {type: int, description: "court zone 1-9 where the touch started"}
+    end_subzone: {type: string, description: "sub-zone A-D of the end zone (target)"}
+    combination: {type: string, description: "attack combination or setter call code as scouted"}
+    hit_type: {type: string, description: "DataVolley hit type: H high, M medium, Q quick, T tense, U super, N slide, O other"}
+    end_x: {type: float, unit: m, description: "end point, metres from the left back corner of the acting side"}
+    end_y: {type: float, unit: m}
+    location_estimated: {type: bool, description: "true when x/y come from zones rather than a scouted click"}
+  result:
+    set_duration_ms: {type: int, unit: ms}
+stats:
+  - {name: kills, scope: [person, team], unit: count, summable: true}
+  - {name: attack_errors, scope: [person, team], unit: count, summable: true}
+  - {name: attack_attempts, scope: [person, team], unit: count, summable: true}
+  - {name: aces, scope: [person, team], unit: count, summable: true}
+  - {name: serve_errors, scope: [person, team], unit: count, summable: true}
+  - {name: serves, scope: [person, team], unit: count, summable: true}
+  - {name: receptions, scope: [person, team], unit: count, summable: true}
+  - {name: reception_errors, scope: [person, team], unit: count, summable: true}
+  - {name: block_points, scope: [person, team], unit: count, summable: true}
+  - {name: digs, scope: [person, team], unit: count, summable: true}
+  - {name: assists, scope: [person, team], unit: count, summable: true}
+  - {name: points, scope: [person, team], unit: count, summable: true}

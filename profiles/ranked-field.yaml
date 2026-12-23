@@ -1,0 +1,28 @@
+cfu: "0.2"
+id: ranked-field
+version: 0.1.0
+extends: core
+sports: []
+shape: "Many entrants ranked by time, distance or points; heats are child events, laps/legs/runs/splits are segments with per-entrant results."
+event_kinds: [season, edition, tournament, stage, meeting, session, phase, round, race, heat]
+segment_kinds:
+  split: {top_level: false, note: "an intermediate timing point; number = order on the course"}
+  leg: {top_level: true, note: "relay leg"}
+  lap: {top_level: false}
+  run: {top_level: true}
+clock: {direction: up}
+result:
+  value_kind: time
+  better: lower
+  statuses: [finished, dnf, dns, dsq, dnq, lapped, eliminated, cut, retired, withdrawn]
+participant:
+  detail:
+    start_gap_ms: {type: int, unit: ms, description: "start delay in a pursuit or handicap start"}
+detail_keys:
+  event:
+    distance_m: {type: float, unit: m}
+    laps_scheduled: {type: int}
+  result:
+    progression_rule: {type: string, description: "how this entrant progressed, e.g. 'Q 1-2 to SF A'"}
+stats: []
+checks: [rank-order, medal-only-on-medal-event]

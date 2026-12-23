@@ -1,0 +1,362 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/shitrus/competition-format-universal/v0.2.0/schema/common.json",
+  "title": "CFU 0.2 shared definitions",
+  "$defs": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+    },
+    "event_id": {
+      "type": "string",
+      "pattern": "^E[0-9A-HJKMNP-TV-Z]{10}$"
+    },
+    "person_id": {
+      "type": "string",
+      "pattern": "^P[0-9A-HJKMNP-TV-Z]{9}$"
+    },
+    "team_id": {
+      "type": "string",
+      "pattern": "^T[0-9A-HJKMNP-TV-Z]{8}$"
+    },
+    "venue_id": {
+      "type": "string",
+      "pattern": "^V[0-9A-HJKMNP-TV-Z]{8}$"
+    },
+    "shared_id": {
+      "type": "string",
+      "pattern": "^(E[0-9A-HJKMNP-TV-Z]{10}|P[0-9A-HJKMNP-TV-Z]{9}|[TV][0-9A-HJKMNP-TV-Z]{8}|[a-z0-9][a-z0-9-]{0,63})$"
+    },
+    "segment_id": {
+      "type": "string",
+      "pattern": "^E[0-9A-HJKMNP-TV-Z]{10}(/[a-z-]+[0-9]+)+$"
+    },
+    "participant_id": {
+      "type": "string",
+      "pattern": "^E[0-9A-HJKMNP-TV-Z]{10}/p[0-9]+(\\.[0-9]+)?$"
+    },
+    "ioc": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "season": {
+      "type": "string",
+      "pattern": "^[0-9]{4}(-[0-9]{2})?$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "gender": {
+      "enum": [
+        "men",
+        "women",
+        "mixed",
+        "open"
+      ]
+    },
+    "detail": {
+      "description": "Typed key/value pairs allowed by the profile. Keys snake_case; x_<source>_ prefix for ungoverned keys.",
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9_]*$"
+      },
+      "additionalProperties": {
+        "type": [
+          "number",
+          "string",
+          "boolean"
+        ]
+      }
+    },
+    "event_kind": {
+      "enum": [
+        "season",
+        "edition",
+        "tournament",
+        "stage",
+        "phase",
+        "group",
+        "series",
+        "round",
+        "day",
+        "meeting",
+        "session",
+        "game",
+        "match",
+        "race",
+        "bout",
+        "heat"
+      ]
+    },
+    "event_status": {
+      "enum": [
+        "scheduled",
+        "delayed",
+        "live",
+        "suspended",
+        "final",
+        "postponed",
+        "canceled",
+        "abandoned",
+        "forfeited",
+        "superseded",
+        "unknown"
+      ]
+    },
+    "phase": {
+      "enum": [
+        "preseason",
+        "regular",
+        "postseason",
+        "qualifying",
+        "group",
+        "knockout",
+        "classification",
+        "final",
+        "exhibition",
+        "all-star"
+      ]
+    },
+    "result_status": {
+      "enum": [
+        "win",
+        "loss",
+        "draw",
+        "no-result",
+        "finished",
+        "dnf",
+        "dns",
+        "dsq",
+        "dnq",
+        "lapped",
+        "cut",
+        "eliminated",
+        "retired",
+        "withdrawn",
+        "walkover",
+        "absent",
+        "void"
+      ]
+    },
+    "value_kind": {
+      "enum": [
+        "score",
+        "time",
+        "distance",
+        "points",
+        "mass",
+        "count",
+        "none"
+      ]
+    },
+    "better": {
+      "enum": [
+        "higher",
+        "lower"
+      ]
+    },
+    "role": {
+      "enum": [
+        "competitor",
+        "player",
+        "coach",
+        "official",
+        "judge"
+      ]
+    },
+    "action_class": {
+      "enum": [
+        "boundary",
+        "attempt",
+        "play",
+        "delivery",
+        "touch",
+        "rally",
+        "move",
+        "discipline",
+        "personnel",
+        "stoppage",
+        "review",
+        "race",
+        "other"
+      ]
+    },
+    "lineup": {
+      "enum": [
+        "starter",
+        "substitute",
+        "bench",
+        "dnp",
+        "inactive"
+      ]
+    },
+    "team_kind": {
+      "enum": [
+        "organization",
+        "team",
+        "nation",
+        "pair",
+        "crew",
+        "selection"
+      ]
+    },
+    "entity": {
+      "enum": [
+        "person",
+        "team",
+        "venue",
+        "competition",
+        "event"
+      ]
+    },
+    "xw_method": {
+      "enum": [
+        "source-bridge",
+        "same-id-space",
+        "event-context",
+        "name-dob",
+        "name-team-season",
+        "name-only",
+        "manual"
+      ]
+    },
+    "xw_status": {
+      "enum": [
+        "accepted",
+        "candidate",
+        "rejected"
+      ]
+    },
+    "actor": {
+      "type": "object",
+      "required": [
+        "role"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "role": {
+          "type": "string"
+        },
+        "person_id": {
+          "$ref": "#/$defs/person_id"
+        },
+        "team_id": {
+          "$ref": "#/$defs/team_id"
+        }
+      }
+    },
+    "person_alias": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "ring-name",
+            "birth-name",
+            "transliteration",
+            "nickname",
+            "handle"
+          ]
+        },
+        "valid_from": {
+          "type": "string",
+          "format": "date"
+        },
+        "valid_to": {
+          "type": "string",
+          "format": "date"
+        }
+      }
+    },
+    "team_alias": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "abbreviation": {
+          "type": "string"
+        },
+        "valid_from": {
+          "$ref": "#/$defs/season"
+        },
+        "valid_to": {
+          "$ref": "#/$defs/season"
+        }
+      }
+    },
+    "venue_alias": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "valid_from": {
+          "type": "string",
+          "format": "date"
+        },
+        "valid_to": {
+          "type": "string",
+          "format": "date"
+        }
+      }
+    },
+    "base": {
+      "description": "Base columns carried by every record type (SPEC section 3).",
+      "type": "object",
+      "required": [
+        "source",
+        "data_version"
+      ],
+      "properties": {
+        "sport": {
+          "$ref": "#/$defs/slug"
+        },
+        "competition": {
+          "$ref": "#/$defs/slug"
+        },
+        "season": {
+          "$ref": "#/$defs/season"
+        },
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "gender": {
+          "$ref": "#/$defs/gender"
+        },
+        "source": {
+          "$ref": "#/$defs/slug"
+        },
+        "source_id": {
+          "type": "string"
+        },
+        "data_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "raw_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "importer": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

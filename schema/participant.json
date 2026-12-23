@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/shitrus/competition-format-universal/v0.2.0/schema/participant.json",
+  "title": "CFU 0.2 participant",
+  "description": "A side or entrant, or a person attached to a side or to the event. Every row also carries the base columns.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "common.json#/$defs/base"
+    }
+  ],
+  "required": [
+    "participant_id",
+    "event_id",
+    "slot",
+    "role"
+  ],
+  "properties": {
+    "participant_id": {
+      "$ref": "common.json#/$defs/participant_id"
+    },
+    "event_id": {
+      "$ref": "common.json#/$defs/event_id"
+    },
+    "slot": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "side": {
+      "enum": [
+        "home",
+        "away",
+        "east",
+        "west",
+        "white",
+        "black",
+        "red",
+        "blue"
+      ]
+    },
+    "role": {
+      "$ref": "common.json#/$defs/role"
+    },
+    "parent_participant_id": {
+      "$ref": "common.json#/$defs/participant_id"
+    },
+    "team_id": {
+      "$ref": "common.json#/$defs/team_id"
+    },
+    "person_id": {
+      "$ref": "common.json#/$defs/person_id"
+    },
+    "nation": {
+      "$ref": "common.json#/$defs/ioc"
+    },
+    "lineup": {
+      "$ref": "common.json#/$defs/lineup"
+    },
+    "position": {
+      "type": "string"
+    },
+    "jersey": {
+      "type": "string"
+    },
+    "bib": {
+      "type": "string"
+    },
+    "lane": {
+      "type": "integer"
+    },
+    "seed": {
+      "type": "integer"
+    },
+    "start_order": {
+      "type": "integer"
+    },
+    "leg": {
+      "type": "integer"
+    },
+    "detail": {
+      "$ref": "common.json#/$defs/detail"
+    }
+  },
+  "unevaluatedProperties": false
+}

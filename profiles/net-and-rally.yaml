@@ -1,0 +1,34 @@
+cfu: "0.2"
+id: net-and-rally
+version: 0.1.0
+extends: core
+sports: []
+shape: "Two sides, no clock; the match is won in sets (and games); each rally or point is an action whose touches or shots are child actions."
+event_kinds: [season, tournament, phase, group, round, match]
+clock: {direction: none}
+segment_kinds:
+  set: {top_level: true}
+result:
+  value_kind: score
+  better: higher
+  statuses: [win, loss, retired, walkover, finished]
+action_types:
+  serve:
+    class: delivery
+    person_id: server
+    outcomes: [ace, error, in, fault, perfect, positive, ok, poor]
+  rally:
+    class: rally
+    outcomes: [won]
+    note: "slot = side that won the rally; points = 1"
+  point:
+    class: rally
+    outcomes: [won]
+    note: "slot = side that won the point"
+detail_keys:
+  event:
+    best_of: {type: int, description: "sets needed are best_of // 2 + 1"}
+  result:
+    tiebreak_points: {type: int}
+stats: []
+checks: [two-competitors, winner-and-loser, scores-monotonic]

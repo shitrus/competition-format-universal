@@ -1,0 +1,38 @@
+cfu: "0.2"
+id: team-timed
+version: 0.1.0
+extends: core
+sports: []
+shape: "Two sides, a running clock, numbered periods; possession-based play log with optional locations."
+event_kinds: [season, phase, group, series, round, game]
+segment_kinds:
+  period: {top_level: true}
+  overtime: {top_level: true, extra: true}
+  shootout: {top_level: true, extra: true}
+  possession: {top_level: false, note: "optional second axis; actions point to it in segment_id"}
+clock: {direction: down}
+result:
+  value_kind: score
+  better: higher
+  statuses: [win, loss, draw, no-result, finished]   # finished = standings rows on season, group or tournament events
+participant:
+  detail:
+    minutes_played: {type: float, unit: min}
+action_types:
+  shot:
+    class: attempt
+    outcomes: [made, missed, scored, saved, blocked, wide, post]
+    person_id: shooter
+    person2_id: assister
+  pass: {class: play, outcomes: [complete, incomplete, intercepted]}
+  turnover: {class: play, person_id: player who lost the ball, person2_id: player who took it}
+  penalty: {class: discipline, person_id: player penalized}
+detail_keys:
+  event:
+    regulation_periods: {type: int}
+    period_length_ms: {type: int, unit: ms}
+  result:
+    record_after: {type: string, description: "win-loss record after the game as the source shows it"}
+stats:
+  - {name: minutes, scope: [person], unit: min, better: higher, summable: false, description: "minutes played"}
+checks: [two-competitors, winner-and-loser, linescore-sums-to-final, last-action-score-equals-final, scores-monotonic]

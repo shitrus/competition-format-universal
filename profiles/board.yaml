@@ -1,0 +1,19 @@
+cfu: "0.2"
+id: board
+version: 0.1.0
+extends: core
+sports: []
+shape: "Two players alternate moves; each move is an action; matches and tournaments are the event tree above the game."
+event_kinds: [season, tournament, round, match, game]
+clock: {direction: down}
+result:
+  value_kind: points
+  better: higher
+  statuses: [win, loss, draw, no-result, walkover, absent, finished]
+action_types:
+  move:
+    class: move
+    person_id: player who moved
+    note: "slot = side that moved; detail holds the notation"
+stats: []
+checks: [two-competitors, winner-and-loser]

@@ -1,0 +1,377 @@
+{
+ "cfu": "0.2",
+ "profile": "cricket",
+ "note": "Invented for this repository: the third ball of the sixth over of a Twenty20 match: four runs.",
+ "events": [
+  {
+   "sport": "cricket",
+   "competition": "demo-t20",
+   "season": "2030",
+   "date": "2030-06-15",
+   "gender": "women",
+   "source": "demo",
+   "data_version": 1,
+   "raw_sha256": "e084d6b022e52591e4e4472cc21de5f7f9d4134fbf66fa61d5d721ceda8e2325",
+   "importer": "demo-importer@1.0.0",
+   "event_id": "EDEM0CR0001",
+   "kind": "match",
+   "status": "final",
+   "level": 1,
+   "discipline": "t20",
+   "name": "Harbour Town v Hill City",
+   "source_id": "m-77",
+   "venue_id": "VDEM0CR01",
+   "detail": {
+    "balls_per_over": 6,
+    "toss_winner": "TDEM0CR02",
+    "toss_decision": "bat"
+   }
+  }
+ ],
+ "segments": [
+  {
+   "sport": "cricket",
+   "competition": "demo-t20",
+   "season": "2030",
+   "date": "2030-06-15",
+   "gender": "women",
+   "source": "demo",
+   "data_version": 1,
+   "raw_sha256": "e084d6b022e52591e4e4472cc21de5f7f9d4134fbf66fa61d5d721ceda8e2325",
+   "importer": "demo-importer@1.0.0",
+   "segment_id": "EDEM0CR0001/innings1",
+   "event_id": "EDEM0CR0001",
+   "kind": "innings",
+   "number": 1,
+   "label": "Innings 1",
+   "slot": 2
+  },
+  {
+   "sport": "cricket",
+   "competition": "demo-t20",
+   "season": "2030",
+   "date": "2030-06-15",
+   "gender": "women",
+   "source": "demo",
+   "data_version": 1,
+   "raw_sha256": "e084d6b022e52591e4e4472cc21de5f7f9d4134fbf66fa61d5d721ceda8e2325",
+   "importer": "demo-importer@1.0.0",
+   "segment_id": "EDEM0CR0001/innings1/over6",
+   "event_id": "EDEM0CR0001",
+   "kind": "over",
+   "number": 6,
+   "label": "Over 6",
+   "parent_segment_id": "EDEM0CR0001/innings1",
+   "slot": 2
+  },
+  {
+   "sport": "cricket",
+   "competition": "demo-t20",
+   "season": "2030",
+   "date": "2030-06-15",
+   "gender": "women",
+   "source": "demo",
+   "data_version": 1,
+   "raw_sha256": "e084d6b022e52591e4e4472cc21de5f7f9d4134fbf66fa61d5d721ceda8e2325",
+   "importer": "demo-importer@1.0.0",
+   "segment_id": "EDEM0CR0001/innings2",
+   "event_id": "EDEM0CR0001",
+   "kind": "innings",
+   "number": 2,
+   "label": "Innings 2",
+   "slot": 1
+  }
+ ],
+ "participants": [
+  {
+   "sport": "cricket",
+   "competition": "demo-t20",
+   "season": "2030",
+   "date": "2030-06-15",
+   "gender": "women",
+   "source": "demo",
+   "data_version": 1,
+   "raw_sha256": "e084d6b022e52591e4e4472cc21de5f7f9d4134fbf66fa61d5d721ceda8e2325",
+   "importer": "demo-importer@1.0.0",
+   "participant_id": "EDEM0CR0001/p1",
+   "event_id": "EDEM0CR0001",
+   "slot": 1,
+   "role": "competitor",
+   "side": "home",
+   "team_id": "TDEM0CR01"
+  },
+  {
+   "sport": "cricket",
+   "competition": "demo-t20",
+   "season": "2030",
+   "date": "2030-06-15",
+   "gender": "women",
+   "source": "demo",
+   "data_version": 1,
+   "raw_sha256": "e084d6b022e52591e4e4472cc21de5f7f9d4134fbf66fa61d5d721ceda8e2325",
+   "importer": "demo-importer@1.0.0",
+   "participant_id": "EDEM0CR0001/p2",
+   "event_id": "EDEM0CR0001",
+   "slot": 2,
+   "role": "competitor",
+   "side": "away",
+   "team_id": "TDEM0CR02"
+  },
+  {
+   "sport": "cricket",
+   "competition": "demo-t20",
+   "season": "2030",
+   "date": "2030-06-15",
+   "gender": "women",
+   "source": "demo",
+   "data_version": 1,
+   "raw_sha256": "e084d6b022e52591e4e4472cc21de5f7f9d4134fbf66fa61d5d721ceda8e2325",
+   "importer": "demo-importer@1.0.0",
+   "participant_id": "EDEM0CR0001/p2.1",
+   "event_id": "EDEM0CR0001",
+   "slot": 2,
+   "role": "player",
+   "parent_participant_id": "EDEM0CR0001/p2",
+   "team_id": "TDEM0CR02",
+   "person_id": "PDEM0CR001"
+  },
+  {
+   "sport": "cricket",
+   "competition": "demo-t20",
+   "season": "2030",
+   "date": "2030-06-15",
+   "gender": "women",
+   "source": "demo",
+   "data_version": 1,
+   "raw_sha256": "e084d6b022e52591e4e4472cc21de5f7f9d4134fbf66fa61d5d721ceda8e2325",
+   "importer": "demo-importer@1.0.0",
+   "participant_id": "EDEM0CR0001/p2.2",
+   "event_id": "EDEM0CR0001",
+   "slot": 2,
+   "role": "player",
+   "parent_participant_id": "EDEM0CR0001/p2",
+   "team_id": "TDEM0CR02",
+   "person_id": "PDEM0CR002"
+  },
+  {
+   "sport": "cricket",
+   "competition": "demo-t20",
+   "season": "2030",
+   "date": "2030-06-15",
+   "gender": "women",
+   "source": "demo",
+   "data_version": 1,
+   "raw_sha256": "e084d6b022e52591e4e4472cc21de5f7f9d4134fbf66fa61d5d721ceda8e2325",
+   "importer": "demo-importer@1.0.0",
+   "participant_id": "EDEM0CR0001/p1.1",
+   "event_id": "EDEM0CR0001",
+   "slot": 1,
+   "role": "player",
+   "parent_participant_id": "EDEM0CR0001/p1",
+   "team_id": "TDEM0CR01",
+   "person_id": "PDEM0CR003"
+  }
+ ],
+ "results": [
+  {
+   "sport": "cricket",
+   "competition": "demo-t20",
+   "season": "2030",
+   "date": "2030-06-15",
+   "gender": "women",
+   "source": "demo",
+   "data_version": 1,
+   "raw_sha256": "e084d6b022e52591e4e4472cc21de5f7f9d4134fbf66fa61d5d721ceda8e2325",
+   "importer": "demo-importer@1.0.0",
+   "event_id": "EDEM0CR0001",
+   "participant_id": "EDEM0CR0001/p1",
+   "slot": 1,
+   "status": "win",
+   "team_id": "TDEM0CR01",
+   "score": 149,
+   "method": "wickets",
+   "display": "149/6",
+   "detail": {
+    "margin": 4,
+    "margin_unit": "wickets",
+    "wickets": 6,
+    "overs": "19.2"
+   }
+  },
+  {
+   "sport": "cricket",
+   "competition": "demo-t20",
+   "season": "2030",
+   "date": "2030-06-15",
+   "gender": "women",
+   "source": "demo",
+   "data_version": 1,
+   "raw_sha256": "e084d6b022e52591e4e4472cc21de5f7f9d4134fbf66fa61d5d721ceda8e2325",
+   "importer": "demo-importer@1.0.0",
+   "event_id": "EDEM0CR0001",
+   "participant_id": "EDEM0CR0001/p2",
+   "slot": 2,
+   "status": "loss",
+   "team_id": "TDEM0CR02",
+   "score": 148,
+   "method": "wickets",
+   "display": "148/7",
+   "detail": {
+    "wickets": 7,
+    "overs": "20.0"
+   }
+  },
+  {
+   "sport": "cricket",
+   "competition": "demo-t20",
+   "season": "2030",
+   "date": "2030-06-15",
+   "gender": "women",
+   "source": "demo",
+   "data_version": 1,
+   "raw_sha256": "e084d6b022e52591e4e4472cc21de5f7f9d4134fbf66fa61d5d721ceda8e2325",
+   "importer": "demo-importer@1.0.0",
+   "event_id": "EDEM0CR0001",
+   "segment_id": "EDEM0CR0001/innings1",
+   "participant_id": "EDEM0CR0001/p2",
+   "slot": 2,
+   "status": "loss",
+   "team_id": "TDEM0CR02",
+   "score": 148,
+   "detail": {
+    "wickets": 7,
+    "overs": "20.0"
+   }
+  },
+  {
+   "sport": "cricket",
+   "competition": "demo-t20",
+   "season": "2030",
+   "date": "2030-06-15",
+   "gender": "women",
+   "source": "demo",
+   "data_version": 1,
+   "raw_sha256": "e084d6b022e52591e4e4472cc21de5f7f9d4134fbf66fa61d5d721ceda8e2325",
+   "importer": "demo-importer@1.0.0",
+   "event_id": "EDEM0CR0001",
+   "segment_id": "EDEM0CR0001/innings2",
+   "participant_id": "EDEM0CR0001/p1",
+   "slot": 1,
+   "status": "win",
+   "team_id": "TDEM0CR01",
+   "score": 149,
+   "detail": {
+    "wickets": 6,
+    "overs": "19.2",
+    "target": 149
+   }
+  }
+ ],
+ "actions": [
+  {
+   "sport": "cricket",
+   "competition": "demo-t20",
+   "season": "2030",
+   "date": "2030-06-15",
+   "gender": "women",
+   "source": "demo",
+   "data_version": 1,
+   "raw_sha256": "e084d6b022e52591e4e4472cc21de5f7f9d4134fbf66fa61d5d721ceda8e2325",
+   "importer": "demo-importer@1.0.0",
+   "event_id": "EDEM0CR0001",
+   "seq": 33,
+   "segment_id": "EDEM0CR0001/innings1/over6",
+   "type": "delivery",
+   "class": "delivery",
+   "source_id": "5.3",
+   "period": 1,
+   "outcome": "four",
+   "slot": 2,
+   "team_id": "TDEM0CR02",
+   "person_id": "PDEM0CR001",
+   "person2_id": "PDEM0CR003",
+   "actors": [
+    {
+     "role": "non_striker",
+     "person_id": "PDEM0CR002",
+     "team_id": "TDEM0CR02"
+    }
+   ],
+   "points": 4,
+   "score1": 0,
+   "score2": 41,
+   "value": 4,
+   "detail": {
+    "ball_in_over": 3
+   }
+  }
+ ],
+ "persons": [
+  {
+   "source": "cfu",
+   "data_version": 1,
+   "importer": "demo-importer@1.0.0",
+   "person_id": "PDEM0CR001",
+   "name": "Asha Sample"
+  },
+  {
+   "source": "cfu",
+   "data_version": 1,
+   "importer": "demo-importer@1.0.0",
+   "person_id": "PDEM0CR002",
+   "name": "Bea Sample"
+  },
+  {
+   "source": "cfu",
+   "data_version": 1,
+   "importer": "demo-importer@1.0.0",
+   "person_id": "PDEM0CR003",
+   "name": "Cam Sample"
+  }
+ ],
+ "teams": [
+  {
+   "source": "cfu",
+   "data_version": 1,
+   "importer": "demo-importer@1.0.0",
+   "team_id": "TDEM0CR01",
+   "name": "Harbour Town",
+   "kind": "team",
+   "sport": "cricket"
+  },
+  {
+   "source": "cfu",
+   "data_version": 1,
+   "importer": "demo-importer@1.0.0",
+   "team_id": "TDEM0CR02",
+   "name": "Hill City",
+   "kind": "team",
+   "sport": "cricket"
+  }
+ ],
+ "venues": [
+  {
+   "source": "cfu",
+   "data_version": 1,
+   "importer": "demo-importer@1.0.0",
+   "venue_id": "VDEM0CR01",
+   "name": "Harbour Oval",
+   "city": "Harbour Town",
+   "timezone": "Europe/London",
+   "surface": "grass"
+  }
+ ],
+ "crosswalk": [
+  {
+   "entity": "event",
+   "shared_id": "EDEM0CR0001",
+   "source": "demo",
+   "source_id": "m-77",
+   "method": "source-bridge",
+   "confidence": 1.0,
+   "status": "accepted",
+   "data_version": 1,
+   "importer": "demo-importer@1.0.0"
+  }
+ ]
+}

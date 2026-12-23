@@ -1,0 +1,92 @@
+# Core profile: the vocabulary and checks every profile inherits.
+# Profiles add values; they never rename or remove inherited ones, and never add tables or columns.
+cfu: "0.2"
+id: core
+version: 0.1.0
+extends: null
+sports: []
+shape: "Base of every profile. No sport of its own."
+
+# Closed core lists (event kinds, statuses, phases, result statuses, value kinds) live in SPEC section 7 and
+# schema/common.json. Lists below start empty where each family must choose its own subset, because
+# profile lists are unioned down the inheritance chain.
+event_kinds: []
+phases: [preseason, regular, postseason, qualifying, group, knockout, classification, final, exhibition, all-star]
+event_statuses: [scheduled, delayed, live, suspended, final, postponed, canceled, abandoned, forfeited, superseded, unknown]
+
+segment_kinds: {}          # families and sports pick from the core list in SPEC 7.4
+
+result:
+  statuses: [void]          # families add the statuses they use
+  value_kinds: [score, time, distance, points, mass, count, none]
+  awards: [gold, silver, bronze, winner, runner-up]
+  record_marks: [WR, OR, NR, CR, PB, SB]
+
+participant:
+  roles: [competitor, player, coach, official, judge]
+  lineup: [starter, substitute, bench, dnp, inactive]
+  positions: []
+  detail:
+    captain: {type: bool, description: "team captain in this event"}
+    official_position: {type: string, description: "referee, umpire, linesman, judge, video assistant …"}
+    rank_label: {type: string, description: "rank or seed as the source writes it"}
+    rating: {type: int, description: "rating at the time of the event (chess Elo, world ranking points)"}
+
+action_classes: [boundary, attempt, play, delivery, touch, rally, move, discipline, personnel, stoppage, review, race, other]
+
+action_types:
+  period_start: {class: boundary}
+  period_end: {class: boundary}
+  event_end: {class: boundary}
+  substitution:
+    class: personnel
+    person_id: player coming on
+    person2_id: player going off
+  timeout: {class: stoppage}
+  stoppage: {class: stoppage, subtypes: [injury, weather, equipment, crowd, other]}
+  review: {class: review, outcomes: [upheld, overturned, stands]}
+  foul: {class: discipline, person_id: player who committed it, person2_id: player fouled}
+  card: {class: discipline, subtypes: [yellow, red, second-yellow, green, blue], person_id: player shown the card}
+
+detail_keys:
+  event:
+    format_note: {type: string, description: "free-text format note from the source"}
+    player_of_match: {type: string, description: "person id"}
+  segment: {}
+  result:
+    margin: {type: float, description: "winning margin in margin_unit"}
+    margin_unit: {type: string, description: "runs, wickets, strokes, points, seconds, metres"}
+  action: {}
+  stat: {}
+  person:
+    hand: {type: string, description: "left or right, where the sport cares"}
+  team: {}
+  venue:
+    altitude_m: {type: float, unit: m}
+  crosswalk:
+    birth_date: {type: string, description: "as the source gives it"}
+    team_at_time: {type: string}
+    jersey: {type: string}
+    headshot_url: {type: string}
+  competition: {}
+
+stats: []
+
+# Checks every profile may switch on. Profiles list the ids they use, with parameters.
+check_definitions:
+  refs-resolve: "every id referenced by a row exists in the bundle or the archive (events, participants, segments, persons, teams, venues)"
+  one-status: "every event has exactly one status per source"
+  action-seq-increasing: "action seq is unique and strictly increasing within (event, source)"
+  action-parent-exists: "parent_seq points at an earlier action of the same event and source"
+  segment-numbers-contiguous: "segment numbers of one kind under one parent run 1..n without gaps"
+  two-competitors: "exactly two competitor participants (slots 1 and 2)"
+  linescore-sums-to-final: "per participant, top-level segment scores add up to the whole-event score"
+  last-action-score-equals-final: "score1/score2 on the last scoring action equal the final scores"
+  scores-monotonic: "running scores never go down within an event"
+  rank-order: "rank never decreases when results are sorted by value in the 'better' direction (ties allowed)"
+  medal-only-on-medal-event: "award gold/silver/bronze only where event.medal_event is true"
+  winner-and-loser: "a decided two-sided event has one win and one loss (or two draws)"
+  stats-in-dictionary: "every stat name is in the profile's stat dictionary"
+  detail-keys-allowed: "every detail key is allowed by the profile or starts with x_<source>_"
+  box-sums-to-team: "per stat marked summable, person stats add up to the team stat"
+checks: [refs-resolve, one-status, action-seq-increasing, action-parent-exists, segment-numbers-contiguous, stats-in-dictionary, detail-keys-allowed]

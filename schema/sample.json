@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/shitrus/competition-format-universal/v0.2.0/schema/sample.json",
+  "title": "CFU 0.2 sample",
+  "description": "One reading from one measured stream (car telemetry, player or ball tracking) at one moment. Every row also carries the base columns.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "common.json#/$defs/base"
+    }
+  ],
+  "required": [
+    "event_id",
+    "stream"
+  ],
+  "properties": {
+    "event_id": {
+      "$ref": "common.json#/$defs/event_id"
+    },
+    "segment_id": {
+      "$ref": "common.json#/$defs/segment_id"
+    },
+    "participant_id": {
+      "$ref": "common.json#/$defs/participant_id"
+    },
+    "slot": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "team_id": {
+      "$ref": "common.json#/$defs/team_id"
+    },
+    "person_id": {
+      "$ref": "common.json#/$defs/person_id"
+    },
+    "stream": {
+      "$ref": "common.json#/$defs/slug"
+    },
+    "wallclock": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "elapsed_ms": {
+      "type": "integer"
+    },
+    "x": {
+      "type": "number"
+    },
+    "y": {
+      "type": "number"
+    },
+    "z": {
+      "type": "number"
+    },
+    "speed": {
+      "type": "number"
+    },
+    "channels": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9_]*$"
+      },
+      "additionalProperties": {
+        "type": "number"
+      }
+    }
+  },
+  "unevaluatedProperties": false
+}

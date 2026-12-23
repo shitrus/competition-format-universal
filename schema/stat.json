@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/shitrus/competition-format-universal/v0.2.0/schema/stat.json",
+  "title": "CFU 0.2 stat",
+  "description": "A counted or measured number for a person or team in an event or segment (long format). Every row also carries the base columns.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "common.json#/$defs/base"
+    }
+  ],
+  "required": [
+    "event_id",
+    "scope",
+    "stat",
+    "value"
+  ],
+  "properties": {
+    "event_id": {
+      "$ref": "common.json#/$defs/event_id"
+    },
+    "segment_id": {
+      "$ref": "common.json#/$defs/segment_id"
+    },
+    "participant_id": {
+      "$ref": "common.json#/$defs/participant_id"
+    },
+    "scope": {
+      "enum": [
+        "person",
+        "team"
+      ]
+    },
+    "person_id": {
+      "$ref": "common.json#/$defs/person_id"
+    },
+    "team_id": {
+      "$ref": "common.json#/$defs/team_id"
+    },
+    "stat": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+(\\.[a-z0-9_]+)*$"
+    },
+    "value": {
+      "type": "number"
+    },
+    "detail": {
+      "$ref": "common.json#/$defs/detail"
+    }
+  },
+  "unevaluatedProperties": false
+}

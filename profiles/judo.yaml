@@ -1,0 +1,25 @@
+cfu: "0.2"
+id: judo
+version: 0.1.0
+extends: combat
+sports: [judo]
+shape: "combat: weight-class tournament → round → bout; scores (ippon, waza-ari) and penalties (shido) are actions; two bronze medals are two results."
+event_kinds: [edition, tournament, round, bout]
+disciplines: [individual, mixed-team]
+segment_kinds:
+  golden-score: {top_level: true, extra: true}
+participant:
+  detail:
+    world_ranking: {type: int}
+result:
+  methods: [ippon, waza-ari, hansoku-make, decision, fusen-gachi, kiken-gachi]
+action_types:
+  technique:
+    class: attempt
+    outcomes: [ippon, waza-ari, yuko, no-score]
+    person_id: thrower
+    person2_id: opponent
+    detail:
+      technique_name: {type: string}
+  penalty: {class: discipline, subtypes: [shido, hansoku-make], person_id: penalized}
+stats: []

@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/shitrus/competition-format-universal/v0.2.0/schema/bundle.json",
+  "title": "CFU 0.2 bundle",
+  "description": "Everything about one event or season in one JSON object (SPEC 12.2).",
+  "type": "object",
+  "required": [
+    "cfu",
+    "profile"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "cfu": {
+      "const": "0.2"
+    },
+    "profile": {
+      "$ref": "common.json#/$defs/slug"
+    },
+    "note": {
+      "type": "string"
+    },
+    "competitions": {
+      "type": "array",
+      "items": {
+        "$ref": "competition.json"
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "event.json"
+      }
+    },
+    "segments": {
+      "type": "array",
+      "items": {
+        "$ref": "segment.json"
+      }
+    },
+    "participants": {
+      "type": "array",
+      "items": {
+        "$ref": "participant.json"
+      }
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "$ref": "result.json"
+      }
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "$ref": "action.json"
+      }
+    },
+    "stats": {
+      "type": "array",
+      "items": {
+        "$ref": "stat.json"
+      }
+    },
+    "samples": {
+      "type": "array",
+      "items": {
+        "$ref": "sample.json"
+      }
+    },
+    "persons": {
+      "type": "array",
+      "items": {
+        "$ref": "person.json"
+      }
+    },
+    "teams": {
+      "type": "array",
+      "items": {
+        "$ref": "team.json"
+      }
+    },
+    "venues": {
+      "type": "array",
+      "items": {
+        "$ref": "venue.json"
+      }
+    },
+    "crosswalk": {
+      "type": "array",
+      "items": {
+        "$ref": "crosswalk.json"
+      }
+    }
+  }
+}

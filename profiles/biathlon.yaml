@@ -1,0 +1,50 @@
+cfu: "0.2"
+id: biathlon
+version: 0.1.0
+extends: ranked-field
+sports: [biathlon]
+shape: "ranked-field: one race event; legs (relays), shooting stages and course splits are segments with per-athlete results; single shots and penalty loops are actions."
+disciplines: [individual, short-individual, sprint, pursuit, mass-start, relay, mixed-relay, single-mixed-relay, super-sprint]
+segment_kinds:
+  leg: {top_level: true, label: "Leg {n}"}
+  shooting: {top_level: false, label: "Prone {n} / Standing {n}", note: "number = stage order in the race (or in the leg); detail position"}
+  split: {top_level: false}
+result:
+  methods: []
+participant:
+  detail:
+    start_gap_ms: {type: int, unit: ms}
+    bib_color: {type: string}
+action_types:
+  shot:
+    class: attempt
+    outcomes: [hit, miss]
+    person_id: shooter
+    note: "attempt = shot 1-5 in the stage (6-8 for relay spares), target = target 1-5"
+    detail:
+      spare: {type: bool}
+  penalty_loop:
+    class: discipline
+    person_id: athlete
+    detail:
+      loop_m: {type: float, unit: m}
+detail_keys:
+  event:
+    shootings: {type: int}
+    penalty_kind: {type: string, description: "loop or time"}
+    penalty_seconds: {type: int}
+    spare_rounds: {type: int}
+    legs: {type: int}
+  segment:
+    position: {type: string, description: "prone or standing"}
+  result:
+    spares_used: {type: int}
+    range_time_ms: {type: int, unit: ms}
+    shooting_time_ms: {type: int, unit: ms}
+    course_time_ms: {type: int, unit: ms}
+    cup_points: {type: int}
+stats:
+  - {name: misses, scope: [person, team], unit: count, better: lower}
+  - {name: shots, scope: [person, team], unit: count}
+  - {name: ski_rank, scope: [person], unit: count}
+  - {name: course_time_ms, scope: [person], unit: ms, better: lower}

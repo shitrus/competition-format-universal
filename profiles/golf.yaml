@@ -1,0 +1,36 @@
+cfu: "0.2"
+id: golf
+version: 0.1.0
+extends: ranked-field
+sports: [golf]
+shape: "ranked-field scored in strokes: rounds are segments with per-player results; holes are segments under rounds when a source has them; strokes are actions."
+disciplines: [stroke-play, match-play, team]
+segment_kinds:
+  round: {top_level: true, label: "R{n}"}
+  hole: {top_level: false, parent: round, label: "Hole {n}"}
+result:
+  value_kind: count
+  better: lower
+  statuses: [finished, cut, withdrawn, dsq, dnf]
+units:
+  distance: m
+action_types:
+  stroke:
+    class: attempt
+    subtypes: [tee, approach, chip, putt, penalty]
+    outcomes: [fairway, green, holed, rough, bunker, hazard]
+    person_id: player
+    detail:
+      lie: {type: string}
+detail_keys:
+  segment:
+    par: {type: int}
+    yards: {type: int, unit: yd}
+  result:
+    to_par: {type: int}
+    thru: {type: int}
+stats:
+  - {name: birdies, scope: [person], unit: count}
+  - {name: eagles, scope: [person], unit: count}
+  - {name: bogeys, scope: [person], unit: count}
+  - {name: putts, scope: [person], unit: count, better: lower}

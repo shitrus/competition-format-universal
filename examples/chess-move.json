@@ -1,0 +1,232 @@
+{
+ "cfu": "0.2",
+ "profile": "chess",
+ "note": "Invented for this repository: the first three half-moves of a rapid game with clocks and an engine evaluation. A handle is not proof of who plays, so its link to a person stays a candidate.",
+ "events": [
+  {
+   "sport": "chess",
+   "competition": "demo-chess-open",
+   "season": "2030",
+   "date": "2030-02-02",
+   "gender": "open",
+   "source": "demo",
+   "data_version": 1,
+   "raw_sha256": "d144394e95f862e6a6125a14a0ec207480f788173ffdbfce013d45135bef803d",
+   "importer": "demo-importer@1.0.0",
+   "event_id": "EDEM0CH00T1",
+   "kind": "tournament",
+   "status": "final",
+   "level": 1,
+   "name": "Demo Open 2030"
+  },
+  {
+   "sport": "chess",
+   "competition": "demo-chess-open",
+   "season": "2030",
+   "date": "2030-02-02",
+   "gender": "open",
+   "source": "demo",
+   "data_version": 1,
+   "raw_sha256": "d144394e95f862e6a6125a14a0ec207480f788173ffdbfce013d45135bef803d",
+   "importer": "demo-importer@1.0.0",
+   "event_id": "EDEM0CH0001",
+   "kind": "game",
+   "status": "final",
+   "level": 4,
+   "parent_event_id": "EDEM0CH00T1",
+   "discipline": "rapid",
+   "source_id": "g-1",
+   "round_number": 1,
+   "detail": {
+    "time_control": "600+5",
+    "opening": "Sicilian Defense"
+   }
+  }
+ ],
+ "participants": [
+  {
+   "sport": "chess",
+   "competition": "demo-chess-open",
+   "season": "2030",
+   "date": "2030-02-02",
+   "gender": "open",
+   "source": "demo",
+   "data_version": 1,
+   "raw_sha256": "d144394e95f862e6a6125a14a0ec207480f788173ffdbfce013d45135bef803d",
+   "importer": "demo-importer@1.0.0",
+   "participant_id": "EDEM0CH0001/p1",
+   "event_id": "EDEM0CH0001",
+   "slot": 1,
+   "role": "competitor",
+   "side": "white",
+   "person_id": "PDEM0CH001",
+   "detail": {
+    "rating": 1900
+   }
+  },
+  {
+   "sport": "chess",
+   "competition": "demo-chess-open",
+   "season": "2030",
+   "date": "2030-02-02",
+   "gender": "open",
+   "source": "demo",
+   "data_version": 1,
+   "raw_sha256": "d144394e95f862e6a6125a14a0ec207480f788173ffdbfce013d45135bef803d",
+   "importer": "demo-importer@1.0.0",
+   "participant_id": "EDEM0CH0001/p2",
+   "event_id": "EDEM0CH0001",
+   "slot": 2,
+   "role": "competitor",
+   "side": "black",
+   "person_id": "PDEM0CH002",
+   "detail": {
+    "rating": 1850
+   }
+  }
+ ],
+ "results": [
+  {
+   "sport": "chess",
+   "competition": "demo-chess-open",
+   "season": "2030",
+   "date": "2030-02-02",
+   "gender": "open",
+   "source": "demo",
+   "data_version": 1,
+   "raw_sha256": "d144394e95f862e6a6125a14a0ec207480f788173ffdbfce013d45135bef803d",
+   "importer": "demo-importer@1.0.0",
+   "event_id": "EDEM0CH0001",
+   "participant_id": "EDEM0CH0001/p1",
+   "slot": 1,
+   "status": "loss",
+   "person_id": "PDEM0CH001",
+   "value": 0,
+   "value_kind": "points",
+   "method": "time-forfeit"
+  },
+  {
+   "sport": "chess",
+   "competition": "demo-chess-open",
+   "season": "2030",
+   "date": "2030-02-02",
+   "gender": "open",
+   "source": "demo",
+   "data_version": 1,
+   "raw_sha256": "d144394e95f862e6a6125a14a0ec207480f788173ffdbfce013d45135bef803d",
+   "importer": "demo-importer@1.0.0",
+   "event_id": "EDEM0CH0001",
+   "participant_id": "EDEM0CH0001/p2",
+   "slot": 2,
+   "status": "win",
+   "person_id": "PDEM0CH002",
+   "value": 1,
+   "value_kind": "points",
+   "method": "time-forfeit"
+  }
+ ],
+ "actions": [
+  {
+   "sport": "chess",
+   "competition": "demo-chess-open",
+   "season": "2030",
+   "date": "2030-02-02",
+   "gender": "open",
+   "source": "demo",
+   "data_version": 1,
+   "raw_sha256": "d144394e95f862e6a6125a14a0ec207480f788173ffdbfce013d45135bef803d",
+   "importer": "demo-importer@1.0.0",
+   "event_id": "EDEM0CH0001",
+   "seq": 1,
+   "type": "move",
+   "class": "move",
+   "slot": 1,
+   "person_id": "PDEM0CH001",
+   "clock_ms": 604000,
+   "detail": {
+    "ply": 1,
+    "san": "e4",
+    "uci": "e2e4",
+    "eval_cp": 31
+   }
+  },
+  {
+   "sport": "chess",
+   "competition": "demo-chess-open",
+   "season": "2030",
+   "date": "2030-02-02",
+   "gender": "open",
+   "source": "demo",
+   "data_version": 1,
+   "raw_sha256": "d144394e95f862e6a6125a14a0ec207480f788173ffdbfce013d45135bef803d",
+   "importer": "demo-importer@1.0.0",
+   "event_id": "EDEM0CH0001",
+   "seq": 2,
+   "type": "move",
+   "class": "move",
+   "slot": 2,
+   "person_id": "PDEM0CH002",
+   "clock_ms": 601000,
+   "detail": {
+    "ply": 2,
+    "san": "c5",
+    "uci": "c7c5",
+    "eval_cp": 36
+   }
+  },
+  {
+   "sport": "chess",
+   "competition": "demo-chess-open",
+   "season": "2030",
+   "date": "2030-02-02",
+   "gender": "open",
+   "source": "demo",
+   "data_version": 1,
+   "raw_sha256": "d144394e95f862e6a6125a14a0ec207480f788173ffdbfce013d45135bef803d",
+   "importer": "demo-importer@1.0.0",
+   "event_id": "EDEM0CH0001",
+   "seq": 3,
+   "type": "move",
+   "class": "move",
+   "slot": 1,
+   "person_id": "PDEM0CH001",
+   "clock_ms": 606000,
+   "detail": {
+    "ply": 3,
+    "san": "Nf3",
+    "uci": "g1f3",
+    "eval_cp": 27
+   }
+  }
+ ],
+ "persons": [
+  {
+   "source": "cfu",
+   "data_version": 1,
+   "importer": "demo-importer@1.0.0",
+   "person_id": "PDEM0CH001",
+   "name": "example_white"
+  },
+  {
+   "source": "cfu",
+   "data_version": 1,
+   "importer": "demo-importer@1.0.0",
+   "person_id": "PDEM0CH002",
+   "name": "example_black"
+  }
+ ],
+ "crosswalk": [
+  {
+   "entity": "person",
+   "shared_id": "PDEM0CH001",
+   "source": "demo",
+   "source_id": "example_white",
+   "name": "example_white",
+   "method": "name-only",
+   "confidence": 0.3,
+   "status": "candidate",
+   "data_version": 1,
+   "importer": "demo-importer@1.0.0"
+  }
+ ]
+}

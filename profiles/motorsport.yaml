@@ -1,0 +1,62 @@
+cfu: "0.2"
+id: motorsport
+version: 0.2.0
+extends: ranked-field
+sports: [motorsport]
+shape: "ranked-field: season → meeting (race weekend) → session; qualifying rounds and laps are segments, each driver's lap time a result; pit stops and overtakes are actions."
+disciplines: [formula-1, formula-2, indycar, nascar-cup, endurance]
+event_kinds: [session]
+segment_kinds:
+  qualifying-round: {top_level: true, label: "Q{n}"}
+  lap: {top_level: false, label: "Lap {n}"}
+  stint: {top_level: false, note: "a tyre stint; result per driver with detail compound"}
+units:
+  speed: kmh
+  coordinates: "the source's own circuit frame; say in the event's format_note which one when it is known"
+result:
+  statuses: [finished, dnf, dns, dsq, lapped, retired, withdrawn]
+participant:
+  positions: [driver]
+  detail:
+    car_number: {type: int}
+    grid_penalty: {type: int}
+action_types:
+  pit_stop:
+    class: race
+    person_id: driver
+    note: "duration_ms = stationary or pit-lane time as the source says"
+    detail:
+      pit_lane_ms: {type: int, unit: ms}
+      compound_after: {type: string}
+  overtake: {class: race, person_id: overtaking driver, person2_id: overtaken driver}
+  flag: {class: race, subtypes: [green, yellow, double-yellow, red, safety-car, virtual-safety-car, chequered, blue, black]}
+  retirement: {class: race, person_id: driver, detail: {reason: {type: string}}}
+sample_streams:
+  car:
+    rate_hz: 3.7
+    note: "speed is in the speed column (km/h)"
+    channels:
+      rpm: {unit: rpm}
+      gear: {description: "0 = neutral, 1-8"}
+      throttle: {unit: "%"}
+      brake: {unit: "%", description: "0 or 100 when the source only knows on or off"}
+      drs: {description: "the source's own DRS code"}
+  position:
+    rate_hz: 3.7
+    frame: "the source's own x, y, z, as sent"
+detail_keys:
+  event:
+    laps_scheduled: {type: int}
+    circuit_length_m: {type: float, unit: m}
+  result:
+    sector1_ms: {type: int, unit: ms}
+    sector2_ms: {type: int, unit: ms}
+    sector3_ms: {type: int, unit: ms}
+    speed_trap_kmh: {type: float, unit: kmh}
+    pit_out_lap: {type: bool}
+    lap_start: {type: string, description: "UTC start of this driver's lap"}
+    compound: {type: string}
+    laps_completed: {type: int}
+stats:
+  - {name: laps_led, scope: [person], unit: count}
+  - {name: fastest_lap_ms, scope: [person], unit: ms, better: lower}

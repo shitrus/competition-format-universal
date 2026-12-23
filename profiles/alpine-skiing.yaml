@@ -1,0 +1,21 @@
+cfu: "0.2"
+id: alpine-skiing
+version: 0.1.0
+extends: ranked-field
+sports: [alpine-skiing]
+shape: "ranked-field: one race event; runs (two in slalom and giant slalom) and intermediate splits are segments with per-athlete results."
+disciplines: [downhill, super-g, giant-slalom, slalom, alpine-combined, team-combined, parallel, team-parallel]
+segment_kinds:
+  run: {top_level: true, label: "Run {n}"}
+  split: {top_level: false, label: "Intermediate {n}"}
+result:
+  statuses: [finished, dnf, dns, dsq, dnq]
+detail_keys:
+  event:
+    course_length_m: {type: float, unit: m}
+    vertical_drop_m: {type: float, unit: m}
+    gates: {type: int}
+  result:
+    cup_points: {type: int}
+    fis_points: {type: float}
+stats: []

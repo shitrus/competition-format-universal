@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/shitrus/competition-format-universal/v0.2.0/schema/event.json",
+  "title": "CFU 0.2 event",
+  "description": "Any node of the event tree: season, round, game, race, bout, heat … Every row also carries the base columns.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "common.json#/$defs/base"
+    }
+  ],
+  "required": [
+    "event_id",
+    "kind",
+    "status",
+    "level"
+  ],
+  "properties": {
+    "event_id": {
+      "$ref": "common.json#/$defs/event_id"
+    },
+    "parent_event_id": {
+      "$ref": "common.json#/$defs/event_id"
+    },
+    "kind": {
+      "$ref": "common.json#/$defs/event_kind"
+    },
+    "name": {
+      "type": "string"
+    },
+    "discipline": {
+      "type": "string"
+    },
+    "phase": {
+      "$ref": "common.json#/$defs/phase"
+    },
+    "round_label": {
+      "type": "string"
+    },
+    "round_number": {
+      "type": "integer"
+    },
+    "start_time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "start_time_tbd": {
+      "type": "boolean"
+    },
+    "end_time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "timezone": {
+      "type": "string"
+    },
+    "venue_id": {
+      "$ref": "common.json#/$defs/venue_id"
+    },
+    "neutral_site": {
+      "type": "boolean"
+    },
+    "status": {
+      "$ref": "common.json#/$defs/event_status"
+    },
+    "status_detail": {
+      "type": "string"
+    },
+    "successor_event_id": {
+      "$ref": "common.json#/$defs/event_id"
+    },
+    "previous_start_times": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "date-time"
+      }
+    },
+    "medal_event": {
+      "type": "boolean"
+    },
+    "attendance": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "level": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4
+    },
+    "coverage": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "loc",
+          "text",
+          "lineups",
+          "children"
+        ]
+      }
+    },
+    "detail": {
+      "$ref": "common.json#/$defs/detail"
+    }
+  },
+  "unevaluatedProperties": false
+}

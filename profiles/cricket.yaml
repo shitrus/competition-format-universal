@@ -1,0 +1,81 @@
+cfu: "0.2"
+id: cricket
+version: 0.3.0
+extends: bat-and-ball
+sports: [cricket]
+shape: "bat-and-ball: innings, each split into overs; each delivery is an action."
+disciplines: [test, odi, t20, t20i, odm, mdm, it20, the-hundred, other]
+segment_kinds:
+  innings: {top_level: true, label: "Innings {n}", note: "slot = batting side"}
+  over: {top_level: false, parent: innings, label: "Over {n}", note: "number = 1-based (Cricsheet over 0 = number 1)"}
+  super-over: {top_level: true, extra: true}
+units:
+  distance: m
+  speed: kmh
+  coordinates: "x, y = where the ball pitched, metres: x across the pitch from the middle-stump line, y along it from the batter's stumps"
+result:
+  statuses: [win, loss, draw, no-result]
+  methods: [runs, wickets, tie, super-over, dls, awarded, innings-and-runs]
+participant:
+  positions: [batter, bowler, all-rounder, wicketkeeper]
+action_types:
+  delivery:
+    class: delivery
+    subtypes: [legal, wide, no-ball]
+    outcomes: [dot, runs, four, six, wicket, extras]
+    person_id: striker
+    person2_id: bowler
+    actor_roles: [non_striker, dismissed, fielder, fielder_2, fielder_3]
+    value: "runs off the bat"
+    detail:
+      ball_in_over: {type: int, description: "legal-ball counter as the source numbers it (0.1 = 1)"}
+      extras: {type: int}
+      wides: {type: int}
+      noballs: {type: int}
+      byes: {type: int}
+      legbyes: {type: int}
+      penalty: {type: int}
+      wicket_kind: {type: string, description: "bowled, caught, lbw, run out, stumped, …"}
+      non_boundary: {type: bool, description: "four or six that was not a boundary"}
+      stumps_x: {type: float, unit: m, description: "where the ball passed the stumps, across"}
+      stumps_y: {type: float, unit: m, description: "where the ball passed the stumps, height"}
+      field_x: {type: float, description: "where the ball went after the shot (wagon wheel), Hawk-Eye field frame"}
+      field_y: {type: float, description: "wagon wheel, Hawk-Eye field frame"}
+detail_keys:
+  event:
+    balls_per_over: {type: int}
+    match_type_number: {type: int}
+    toss_winner: {type: string, description: "team id"}
+    toss_decision: {type: string}
+  result:
+    wickets: {type: int}
+    overs: {type: string, description: "overs bowled as written, e.g. '87.3'"}
+    declared: {type: bool}
+    target: {type: int}
+stats:
+  - {name: batting.runs, scope: [person, team], unit: count, summable: true}
+  - {name: batting.balls, scope: [person], unit: count, summable: true}
+  - {name: batting.fours, scope: [person], unit: count, summable: true}
+  - {name: batting.sixes, scope: [person], unit: count, summable: true}
+  - {name: bowling.balls, scope: [person], unit: count, summable: true}
+  - {name: bowling.runs, scope: [person], unit: count, summable: true}
+  - {name: bowling.wickets, scope: [person], unit: count, summable: true}
+  - {name: bowling.maidens, scope: [person], unit: count, summable: true}
+  - {name: fielding.catches, scope: [person], unit: count, summable: true}
+  - {name: fielding.stumpings, scope: [person], unit: count, summable: true}
+  - {name: batting.minutes, scope: [person], unit: min, summable: true}
+  - {name: batting.control_pct, scope: [person], unit: "%", description: "share of balls the batter was in control of, as the scorer judged it"}
+  - {name: batting.zone1_runs, scope: [person], unit: count, summable: true, description: "runs in wagon-wheel zone 1 of 8, in the source's order"}
+  - {name: batting.zone2_runs, scope: [person], unit: count, summable: true, description: "runs in wagon-wheel zone 2 of 8, in the source's order"}
+  - {name: batting.zone3_runs, scope: [person], unit: count, summable: true, description: "runs in wagon-wheel zone 3 of 8, in the source's order"}
+  - {name: batting.zone4_runs, scope: [person], unit: count, summable: true, description: "runs in wagon-wheel zone 4 of 8, in the source's order"}
+  - {name: batting.zone5_runs, scope: [person], unit: count, summable: true, description: "runs in wagon-wheel zone 5 of 8, in the source's order"}
+  - {name: batting.zone6_runs, scope: [person], unit: count, summable: true, description: "runs in wagon-wheel zone 6 of 8, in the source's order"}
+  - {name: batting.zone7_runs, scope: [person], unit: count, summable: true, description: "runs in wagon-wheel zone 7 of 8, in the source's order"}
+  - {name: batting.zone8_runs, scope: [person], unit: count, summable: true, description: "runs in wagon-wheel zone 8 of 8, in the source's order"}
+  - {name: bowling.dots, scope: [person], unit: count, summable: true}
+  - {name: bowling.wides, scope: [person], unit: count, summable: true}
+  - {name: bowling.noballs, scope: [person], unit: count, summable: true}
+  - {name: bowling.fours_conceded, scope: [person], unit: count, summable: true}
+  - {name: bowling.sixes_conceded, scope: [person], unit: count, summable: true}
+checks: [segment-numbers-contiguous]

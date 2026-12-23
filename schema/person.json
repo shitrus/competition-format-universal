@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/shitrus/competition-format-universal/v0.2.0/schema/person.json",
+  "title": "CFU 0.2 person",
+  "description": "One human, across every sport, source and role. Every row also carries the base columns.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "common.json#/$defs/base"
+    }
+  ],
+  "required": [
+    "person_id",
+    "name"
+  ],
+  "properties": {
+    "person_id": {
+      "$ref": "common.json#/$defs/person_id"
+    },
+    "name": {
+      "type": "string"
+    },
+    "given_name": {
+      "type": "string"
+    },
+    "family_name": {
+      "type": "string"
+    },
+    "name_local": {
+      "type": "string"
+    },
+    "name_order": {
+      "enum": [
+        "given-first",
+        "family-first"
+      ]
+    },
+    "sex": {
+      "enum": [
+        "F",
+        "M"
+      ]
+    },
+    "birth_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "birth_year": {
+      "type": "integer"
+    },
+    "nationality": {
+      "type": "array",
+      "items": {
+        "$ref": "common.json#/$defs/ioc"
+      }
+    },
+    "height_cm": {
+      "type": "number"
+    },
+    "superseded_by": {
+      "$ref": "common.json#/$defs/person_id"
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "$ref": "common.json#/$defs/person_alias"
+      }
+    },
+    "detail": {
+      "$ref": "common.json#/$defs/detail"
+    }
+  },
+  "unevaluatedProperties": false
+}

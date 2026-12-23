@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/shitrus/competition-format-universal/v0.2.0/schema/competition.json",
+  "title": "CFU 0.2 competition",
+  "description": "A league, cup, tour or championship. Every row also carries the base columns.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "common.json#/$defs/base"
+    }
+  ],
+  "required": [
+    "competition",
+    "name",
+    "kind",
+    "season_format"
+  ],
+  "properties": {
+    "competition": {
+      "$ref": "common.json#/$defs/slug"
+    },
+    "name": {
+      "type": "string"
+    },
+    "short_name": {
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "league",
+        "cup",
+        "tour",
+        "championship",
+        "multi-sport",
+        "series",
+        "circuit",
+        "friendly"
+      ]
+    },
+    "level": {
+      "enum": [
+        "professional",
+        "college",
+        "international",
+        "olympic",
+        "amateur"
+      ]
+    },
+    "governing_body_id": {
+      "$ref": "common.json#/$defs/team_id"
+    },
+    "nation": {
+      "$ref": "common.json#/$defs/ioc"
+    },
+    "parent_competition": {
+      "$ref": "common.json#/$defs/slug"
+    },
+    "season_format": {
+      "enum": [
+        "calendar-year",
+        "split-year"
+      ]
+    },
+    "profile": {
+      "$ref": "common.json#/$defs/slug"
+    },
+    "superseded_by": {
+      "$ref": "common.json#/$defs/slug"
+    },
+    "detail": {
+      "$ref": "common.json#/$defs/detail"
+    }
+  },
+  "unevaluatedProperties": false
+}

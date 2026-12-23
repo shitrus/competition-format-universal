@@ -1,0 +1,56 @@
+cfu: "0.2"
+id: basketball
+version: 0.1.0
+extends: team-timed
+sports: [basketball]
+shape: "team-timed: quarters (NBA, WNBA, NCAA women) or halves (NCAA men); one action per event in the log, located shots."
+disciplines: [5x5, 3x3]
+segment_kinds:
+  quarter: {top_level: true, label: "Q{n}", regulation_ms: 720000, note: "600000 in WNBA, NCAA women, FIBA"}
+  half: {top_level: true, label: "H{n}", regulation_ms: 1200000}
+  overtime: {top_level: true, extra: true, label: "OT{n}", regulation_ms: 300000}
+units:
+  distance: ft
+  coordinates: "court feet, origin at centre court, x along the length (-47..47), y across (-25..25); sources with other frames are converted"
+participant:
+  positions: [G, F, C, PG, SG, SF, PF, G-F, F-C]
+action_types:
+  shot:
+    class: attempt
+    subtypes: [jump-shot, layup, dunk, hook, tip, free-throw, three-point, alley-oop]
+    outcomes: [made, missed]
+    person_id: shooter
+    person2_id: assister
+    actor_roles: [blocker, fouled_by]
+    detail:
+      shot_value: {type: int}
+      assisted: {type: bool}
+      blocked: {type: bool}
+      fast_break: {type: bool}
+      second_chance: {type: bool}
+      ft_number: {type: int}
+      ft_of: {type: int}
+  rebound: {class: touch, subtypes: [offensive, defensive, team], person_id: rebounder}
+  turnover: {class: play, subtypes: [bad-pass, lost-ball, travel, offensive-foul, shot-clock, other], person_id: player, person2_id: stealer}
+  jump_ball: {class: play, person_id: player who won the tip, person2_id: opponent}
+  foul: {class: discipline, subtypes: [personal, shooting, offensive, technical, flagrant-1, flagrant-2, loose-ball]}
+detail_keys:
+  action:
+    on_court_home: {type: string, description: "comma list of person ids on court for slot 1 (coverage flag lineups); actors is preferred"}
+stats:
+  - {name: points, scope: [person, team], unit: count, better: higher, summable: true}
+  - {name: fg_made, scope: [person, team], unit: count, summable: true}
+  - {name: fg_attempts, scope: [person, team], unit: count, summable: true}
+  - {name: fg3_made, scope: [person, team], unit: count, summable: true}
+  - {name: fg3_attempts, scope: [person, team], unit: count, summable: true}
+  - {name: ft_made, scope: [person, team], unit: count, summable: true}
+  - {name: ft_attempts, scope: [person, team], unit: count, summable: true}
+  - {name: rebounds.offensive, scope: [person, team], unit: count, summable: true}
+  - {name: rebounds.defensive, scope: [person, team], unit: count, summable: true}
+  - {name: assists, scope: [person, team], unit: count, better: higher, summable: true}
+  - {name: steals, scope: [person, team], unit: count, summable: true}
+  - {name: blocks, scope: [person, team], unit: count, summable: true}
+  - {name: turnovers, scope: [person, team], unit: count, better: lower, summable: true}
+  - {name: fouls, scope: [person, team], unit: count, summable: true}
+  - {name: plus_minus, scope: [person], unit: points}
+checks: [box-sums-to-team]
